@@ -225,6 +225,13 @@ body{background:var(--bg);background-image:radial-gradient(125% 80% at 50% -10%,
 .zak-nazwa{flex:1;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis}
 .zak-row.kupione .zak-nazwa{text-decoration:line-through}
 .zak-x{background:none;border:none;color:var(--muted);font-size:17px;cursor:pointer;padding:0 2px;flex-shrink:0}
+/* Licznik zakupow dostaje te sama szerokosc, co pelny tydzien kulek snu
+   (7 x 9 px + 6 x 5 px odstepu = 93 px) i jest w niej wysrodkowany. Bez tego
+   sama cyfra ma 14 px i przykleja sie do prawej krawedzi, podczas gdy kulki
+   pod nia tworza blok siegajacy duzo dalej w lewo — i oko widzi, ze to nie
+   jest w jednej linii. Stala szerokosc, a nie dopasowana do liczby kulek,
+   bo tych w ciagu tygodnia przybywa i licznik by wedrowal. */
+.zak-licznik{min-width:93px;text-align:center}
 .zak-dodaj{display:flex;gap:7px;margin-top:12px}
 .zak-dodaj input{margin-top:0}
 .zak-dodaj button{flex-shrink:0;padding:0 16px;border-radius:10px;border:none;background:var(--accent2);color:#04121a;font-family:'Inter','Noto Emoji',sans-serif;font-size:15px;font-weight:700;cursor:pointer}
@@ -798,7 +805,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
           <div class="bento-lbl">🛒 Zakupy <span class="bento-go">›</span></div>
           <div class="bento-sub" id="td-zak-sub">lista pusta</div>
         </div>
-        <div class="bento-val" style="color:var(--accent2)" id="td-zak">0</div>
+        <div class="bento-val zak-licznik" style="color:var(--accent2)" id="td-zak">0</div>
       </div>
     </div>
 
@@ -7643,7 +7650,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-22 09:12';
+const APP_BUILD = '2026-12-22 09:25';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
