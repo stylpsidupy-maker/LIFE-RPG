@@ -198,6 +198,40 @@ body{background:var(--bg);background-image:radial-gradient(125% 80% at 50% -10%,
   38%{transform:scale(1.18)}
   100%{transform:scale(1);box-shadow:0 0 0 15px rgba(61,225,255,0)}
 }
+/* ===================== ZADANIA ===================== */
+.zad-sep{display:flex;align-items:center;gap:9px;margin:14px 0 8px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.zad-sep::after{content:'';flex:1;height:var(--px);background:var(--hair)}
+.zad-chk{width:26px;height:26px;border-radius:9px;background:var(--card2);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;transition:background .16s,color .16s;box-shadow:inset 0 0 0 var(--px) var(--border)}
+.row.zad.pilne .zad-chk{box-shadow:inset 0 0 0 1.5px var(--accent4)}
+.row.zad.zrobione .zad-chk{background:var(--accent2);color:#04121a;box-shadow:none}
+.row.zad.zrobione .row-name{text-decoration:line-through;opacity:.5}
+.row.zad.poboczne{opacity:.62}
+.zad-st{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:1px 6px;border-radius:6px}
+.zad-st.pilne{background:var(--accent4-soft);color:var(--accent4)}
+.zad-st.poboczne{background:var(--card2);color:var(--muted)}
+.zad-min{font-size:12px;color:var(--accent5);font-weight:600}
+.zad-pusto{font-size:13px;color:var(--muted);padding:8px 2px;line-height:1.5}
+.zad-bonus{display:flex;align-items:center;gap:9px;padding:11px 13px;margin-top:8px;border-radius:var(--r-md);background:var(--accent2-soft);font-size:13px;color:var(--accent2);font-weight:600}
+.zad-strip{display:flex;align-items:center;gap:10px;padding:11px 13px;margin-bottom:9px;border-radius:var(--r-md);background:var(--accent5-soft);box-shadow:inset 0 0 0 var(--px) rgba(164,91,255,.35)}
+.zad-strip-l{flex:1;min-width:0}
+.zad-strip-n{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zad-strip-t{font-family:'Space Grotesk','Inter','Noto Emoji',sans-serif;font-size:19px;font-weight:700;color:var(--accent5);line-height:1.15;font-variant-numeric:tabular-nums}
+.zad-strip-b{flex-shrink:0;padding:8px 12px;border-radius:10px;border:none;background:var(--card2);color:var(--accent5);font-family:'Inter','Noto Emoji',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+/* ===================== ZAKUPY ===================== */
+.zak-row{display:flex;align-items:center;gap:12px;padding:14px 13px;margin-bottom:7px;border-radius:var(--r-md);background:var(--card2);cursor:pointer}
+.zak-row.kupione{opacity:.45}
+.zak-box{width:26px;height:26px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;background:var(--card);box-shadow:inset 0 0 0 var(--px) var(--border)}
+.zak-row.kupione .zak-box{background:var(--accent2);color:#04121a;box-shadow:none}
+.zak-nazwa{flex:1;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis}
+.zak-row.kupione .zak-nazwa{text-decoration:line-through}
+.zak-x{background:none;border:none;color:var(--muted);font-size:17px;cursor:pointer;padding:0 2px;flex-shrink:0}
+.zak-dodaj{display:flex;gap:7px;margin-top:12px}
+.zak-dodaj input{margin-top:0}
+.zak-dodaj button{flex-shrink:0;padding:0 16px;border-radius:10px;border:none;background:var(--accent2);color:#04121a;font-family:'Inter','Noto Emoji',sans-serif;font-size:15px;font-weight:700;cursor:pointer}
+.zak-czesto{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.zak-chip{padding:8px 12px;border-radius:10px;border:none;background:var(--card2);color:var(--accent2);font-family:'Inter','Noto Emoji',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer}
+.zak-chip.jest{opacity:.35}
+.zak-pusto{font-size:13.5px;color:var(--muted);padding:12px 2px;line-height:1.55}
 /* ===================== PRZYCISKI ===================== */
 .btn{display:block;width:100%;padding:14px 16px;background:var(--accent);border:none;border-radius:var(--r-sm);color:#fff;font-family:'Inter','Noto Emoji',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;letter-spacing:.2px;transition:transform .12s,filter .18s;margin-top:12px;box-shadow:0 6px 18px rgba(46,107,255,.3),var(--glow)}
 .btn:active{transform:scale(.978);filter:brightness(1.08)}
@@ -757,6 +791,17 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
       <div class="bento-sub">dzisiejsze sesje</div>
     </div>
 
+    <!-- ZAKUPY -->
+    <div class="bento-cell bento-wide tap" onclick="openZakupy()">
+      <div class="sleep-row">
+        <div class="sleep-main">
+          <div class="bento-lbl">🛒 Zakupy <span class="bento-go">›</span></div>
+          <div class="bento-sub" id="td-zak-sub">lista pusta</div>
+        </div>
+        <div class="bento-val" style="color:var(--accent2)" id="td-zak">0</div>
+      </div>
+    </div>
+
     <!-- SEN -->
     <div class="bento-cell bento-wide sleep-cell" onclick="openModal('sleep-modal')">
       <div class="bento-lbl">😴 Sen ostatniej nocy <span class="bento-go">›</span></div>
@@ -774,7 +819,10 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
 
   <div class="section-title">✅ Na dziś</div>
   <div id="habits-list"></div>
+  <div id="zad-strip"></div>
+  <div id="zadania-lista"></div>
   <div class="btn-row">
+    <button class="btn sm b3" onclick="openZadModal()">+ Zadanie</button>
     <button class="btn sm b2" onclick="openHabitModal()">+ Nawyk</button>
   </div>
 
@@ -1234,6 +1282,35 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   <button class="btn b2" id="mp-lib-ok" onclick="mpDodajWybrane()" style="margin-top:14px">DODAJ</button>
 </div></div>
 
+<!-- ZADANIE -->
+<div class="overlay" id="zad-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('zad-modal')">&#10005;</button>
+  <div class="modal-title" id="zad-tytul">NOWE ZADANIE</div>
+  <input type="hidden" id="zad-edit-id">
+  <label style="margin-top:0">Co jest do zrobienia</label>
+  <input id="zad-nazwa" placeholder="np. Oddać dokumenty">
+  <label>Status</label>
+  <div class="meal-slot-row" id="zad-status"></div>
+  <input type="hidden" id="zad-status-val" value="normalne">
+  <div class="zad-pusto">Bez terminu. <b>Poboczne</b> nie liczą się do domknięcia listy — to miejsce na rzeczy, które mają poczekać, a nie wisieć nad głową.</div>
+  <button class="btn b2" onclick="zapiszZadanie()" style="margin-top:14px">ZAPISZ</button>
+</div></div>
+
+<!-- ZAKUPY -->
+<div class="overlay" id="zak-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('zak-modal')">&#10005;</button>
+  <div class="modal-title">🛒 ZAKUPY</div>
+  <div id="zak-lista" style="max-height:46vh;overflow-y:auto"></div>
+  <div class="zak-dodaj">
+    <input id="zak-inp" placeholder="np. mleko" oninput="renderZakCzesto()" onkeydown="if(event.key==='Enter')dodajZakup()">
+    <button onclick="dodajZakup()">+</button>
+  </div>
+  <div id="zak-czesto"></div>
+  <button class="btn b2" onclick="zakupyZrobione()" style="margin-top:14px">✓ ZAKUPY ZROBIONE</button>
+</div></div>
+
 <!-- CEL SKUPIENIA KONIEC -->
 <!-- HISTORIA TRENINGOW PLANU -->
 <div class="overlay" id="plan-hist-modal">
@@ -1634,6 +1711,7 @@ function defaultState() {
     // POMODORO: przerwa jest faza timera, nie presetem. Preset 5 min
     // ladowal do logu skupienia jako praca — czyli odpoczynek dawal punkty.
     pomodoro: { work: 25, short: 5, long: 15, cycle: 4 },
+    zakupy: { items: [], historia: {} },   // lista zakupow + pamiec "co kupuje czesto"
     sesjaDzien: {},        // { plan: dzien } — z kiedy sa odhaczone serie wiszace w planie
     dorzucone: {},         // { dzien: { plan: [idCwiczenia] } } — miedzyplanowe wziete na dzis
     restTimer: null,       // { endsAt } — przerwa miedzy seriami, przezywa przeladowanie
@@ -1816,7 +1894,9 @@ function applyMigrations(parsed) {
   if (!parsed.deletedBuiltins) parsed.deletedBuiltins = [];
   if (!parsed.sleepLog) parsed.sleepLog = {};
   if (!parsed.remSent) parsed.remSent = {};
+  if (!parsed.zakupy) parsed.zakupy = { items: [], historia: {} };
   if (!parsed.sesjaDzien) parsed.sesjaDzien = {};
+  (parsed.tasks || []).forEach(function (t) { if (!t.status) t.status = 'normalne'; });
   if (!parsed.dorzucone) parsed.dorzucone = {};
   if (parsed.restTimer === undefined) parsed.restTimer = null;
   if (parsed.alarmWTle === undefined) parsed.alarmWTle = false;
@@ -2183,6 +2263,8 @@ function pickColor(el, key, color) {
 function renderToday() {
   updateTodayTiles();
   renderHabits();
+  renderZadania();
+  odswiezPasekZadania();
   renderPendingActions();
 }
 
@@ -2210,6 +2292,7 @@ function updateTodayTiles() {
   const hEl=document.getElementById('hdr-habits');
   if (hEl) hEl.textContent = '✅ ' + habits.filter(h=>habitDoneOn(h, today)).length+'/'+habits.length;
   renderSleepTile();
+  updateZakTile();
 }
 
 // =====================================================================
@@ -2832,6 +2915,307 @@ document.addEventListener('visibilitychange', function () {
 // zmiennej, a nie na elemencie, bo toggleHabit przerysowuje caly wiersz i
 // klasa dodana do starego wezla i tak by przepadla.
 let _blyskNawyku = null;
+
+// =====================================================================
+//  ZADANIA NA DZIS
+//  Status zamiast terminu. Pilne i normalne licza sie do domkniecia listy,
+//  poboczne nie — dzieki temu zadanie "kiedys ogarne podatki" moze lezec
+//  miesiacami i nikomu nie przeszkadza.
+// =====================================================================
+const STATUSY = [{ id:'pilne', lbl:'Pilne' }, { id:'normalne', lbl:'Normalne' }, { id:'poboczne', lbl:'Poboczne' }];
+const WAGA_ST = { pilne:0, normalne:1, poboczne:2 };
+const BONUS_LISTY = 20;
+const ETYKIETA_BONUSU = 'Lista na dzi\u015B domkni\u0119ta';
+
+function zadStatus(t) { return WAGA_ST[t.status] != null ? t.status : 'normalne'; }
+function zadZrobioneDzis(t) {
+  return t.done && t.doneAt && new Date(t.doneAt).toDateString() === new Date().toDateString();
+}
+// Na liscie: wszystko otwarte + to, co odhaczone DZIS (zeby bylo widac dorobek
+// dnia). Wczorajsze zrobione znikaja same, bo filtr patrzy na date.
+function zadaniaNaListe() {
+  return (S.tasks || []).filter(function (t) { return !t.done || zadZrobioneDzis(t); })
+    .sort(function (a, b) {
+      if (!!a.done !== !!b.done) return a.done ? 1 : -1;        // zrobione na dol
+      const r = WAGA_ST[zadStatus(a)] - WAGA_ST[zadStatus(b)];
+      return r || ((a.createdAt || 0) - (b.createdAt || 0));
+    });
+}
+// Do domkniecia listy licza sie tylko pilne i normalne.
+function zadaniaLiczace() {
+  return (S.tasks || []).filter(function (t) { return zadStatus(t) !== 'poboczne'; });
+}
+
+// Ile minut skupienia poszlo w to zadanie — liczone z logu sesji, nie z
+// osobnego licznika, zeby nie bylo drugiego zrodla tej samej liczby.
+function minutyZadania(id) {
+  return bezPrzerw(S.focusSessions).filter(function (s) { return s.taskId === id; })
+    .reduce(function (a, s) { return a + (s.minutes || 0); }, 0);
+}
+function sesjeZadania(id) {
+  return bezPrzerw(S.focusSessions).filter(function (s) { return s.taskId === id; }).length;
+}
+function czasZadania(id) {
+  const m = minutyZadania(id); if (!m) return '';
+  const n = sesjeZadania(id);
+  const czas = m >= 60 ? (Math.floor(m / 60) + ' h ' + (m % 60) + ' min') : (m + ' min');
+  return czas + ' w ' + n + (n === 1 ? ' sesji' : ' sesjach');
+}
+
+// Sesja startowana z poziomu zadania. Jesli cos juz leci, nie przerywamy tego
+// po cichu — licznik w toku to zawsze czyjs zapisany czas.
+function startNaZadaniu(id) {
+  const t = (S.tasks || []).find(function (x) { return x.id === id; }); if (!t) return;
+  if (S.focusTimer) {
+    showToast(onBreak() ? 'Trwa przerwa \u2014 najpierw j\u0105 zako\u0144cz.'
+                        : 'Sesja ju\u017C leci \u2014 zapisz j\u0105 albo odrzu\u0107 w zak\u0142adce Focus.');
+    return;
+  }
+  const now = Date.now();
+  S.focusTimer = { kind: 'down', mode: 'work', startedAt: now, endsAt: now + pomo().work * 60000,
+                   pausedAt: null, planMin: pomo().work, taskId: id };
+  save(); startFocusInterval(); renderFocusTimer(); odswiezPasekZadania();
+  showToast('Sesja na: ' + t.name);
+}
+
+function zadanieSesji() {
+  const id = S.focusTimer && S.focusTimer.taskId;
+  return id ? (S.tasks || []).find(function (x) { return x.id === id; }) : null;
+}
+
+// Pasek nad lista: widac, ze cos leci, bez wchodzenia w zakladke Focus.
+function odswiezPasekZadania() {
+  const el = document.getElementById('zad-strip'); if (!el) return;
+  const z = zadanieSesji();
+  if (!z || !S.focusTimer || S.focusTimer.mode !== 'work') { el.innerHTML = ''; return; }
+  const left = focusSecondsLeft();
+  el.innerHTML = '<div class="zad-strip">' +
+    '<div class="zad-strip-l">' +
+      '<div class="zad-strip-t">' + fmt(left) + (focusPaused() ? ' \u23F8' : '') + '</div>' +
+      '<div class="zad-strip-n">' + esc(z.name) + '</div>' +
+    '</div>' +
+    '<button class="zad-strip-b" onclick="saveWorkNow()">\u25A0 Zapisz</button>' +
+    '<button class="zad-strip-b" onclick="showPage(\'focus\')">Focus \u203A</button>' +
+  '</div>';
+}
+
+// =====================================================================
+//  ZAKUPY
+//  Lista startuje pusta, ale historia pamieta, co kupujesz — bo przy
+//  zakupach praca jest we WPISYWANIU, nie w odhaczaniu.
+// =====================================================================
+const PKT_ZAKUPY = 10;
+const ETYKIETA_ZAKUPOW = 'Zakupy zrobione';
+
+function zak() {
+  if (!S.zakupy) S.zakupy = { items: [], historia: {} };
+  if (!S.zakupy.items) S.zakupy.items = [];
+  if (!S.zakupy.historia) S.zakupy.historia = {};
+  return S.zakupy;
+}
+function zakDoKupienia() { return zak().items.filter(function (i) { return !i.done; }).length; }
+
+function updateZakTile() {
+  const el = document.getElementById('td-zak'); if (!el) return;
+  const n = zakDoKupienia(), wsz = zak().items.length;
+  el.textContent = n;
+  const sub = document.getElementById('td-zak-sub');
+  if (sub) sub.textContent = !wsz ? 'lista pusta'
+    : (n ? ('do kupienia' + (wsz > n ? (' \u00B7 ' + (wsz - n) + ' ju\u017C w koszyku') : ''))
+         : 'wszystko odhaczone');
+}
+
+function openZakupy() { renderZakupy(); openModal('zak-modal'); document.getElementById('zak-inp').value = ''; }
+
+function renderZakupy() {
+  const el = document.getElementById('zak-lista'); if (!el) return;
+  const items = zak().items;
+  el.innerHTML = items.length ? items.map(function (i) {
+    return '<div class="zak-row' + (i.done ? ' kupione' : '') + '" onclick="przelaczZakup(' + i.id + ')">' +
+      '<div class="zak-box">\u2713</div>' +
+      '<div class="zak-nazwa">' + esc(i.name) + '</div>' +
+      '<button class="zak-x" onclick="event.stopPropagation();usunZakup(' + i.id + ')">\u2715</button>' +
+    '</div>';
+  }).join('') : '<div class="zak-pusto">Lista jest pusta. Dopisz produkt albo we\u017A go z \u201eCz\u0119sto\u201d poni\u017Cej.</div>';
+  renderZakCzesto();
+  updateZakTile();
+}
+
+// Podpowiedzi: najpierw to, co kupujesz najczesciej, przy remisie to, co
+// ostatnio. Wpisywanie w pole filtruje te liste w locie.
+function renderZakCzesto() {
+  const el = document.getElementById('zak-czesto'); if (!el) return;
+  const q = (document.getElementById('zak-inp').value || '').trim().toLowerCase();
+  const h = zak().historia;
+  const sa = {}; zak().items.forEach(function (i) { sa[i.name.toLowerCase()] = true; });
+  const lista = Object.keys(h)
+    .filter(function (nazwa) { return !q || nazwa.toLowerCase().indexOf(q) >= 0; })
+    .sort(function (a, b) { return (h[b].n - h[a].n) || (h[b].ts - h[a].ts); })
+    .slice(0, 14);
+  if (!lista.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="zak-pusto" style="padding:10px 2px 0">Cz\u0119sto:</div><div class="zak-czesto">' +
+    lista.map(function (nazwa) {
+      const jest = !!sa[nazwa.toLowerCase()];
+      return '<button class="zak-chip' + (jest ? ' jest' : '') + '" onclick="dodajZakup(\'' +
+        nazwa.replace(/'/g, "\\'") + '\')">' + esc(nazwa) + (jest ? ' \u2713' : '') + '</button>';
+    }).join('') + '</div>';
+}
+
+function dodajZakup(nazwa) {
+  const inp = document.getElementById('zak-inp');
+  const n = (nazwa || inp.value || '').trim();
+  if (!n) return;
+  const juz = zak().items.find(function (i) { return i.name.toLowerCase() === n.toLowerCase(); });
+  if (juz) { juz.done = false; }      // ponowne dodanie odznacza, zamiast dublowac
+  else zak().items.push({ id: Date.now() + Math.floor(Math.random() * 1000), name: n, done: false });
+  if (!nazwa) inp.value = '';
+  save(); renderZakupy();
+}
+
+function przelaczZakup(id) {
+  const i = zak().items.find(function (x) { return x.id === id; }); if (!i) return;
+  i.done = !i.done;
+  save(); renderZakupy();
+  try { if (i.done && navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+}
+
+function usunZakup(id) {
+  zak().items = zak().items.filter(function (x) { return x.id !== id; });
+  save(); renderZakupy();
+}
+
+function zakupyZrobione() {
+  const kupione = zak().items.filter(function (i) { return i.done; });
+  if (!kupione.length) { showToast('Nic nie odhaczone \u2014 nie ma czego domyka\u0107.'); return; }
+  const h = zak().historia, teraz = Date.now();
+  kupione.forEach(function (i) {
+    const k = i.name;
+    if (!h[k]) h[k] = { n: 0, ts: 0 };
+    h[k].n++; h[k].ts = teraz;
+  });
+  const zostaje = zak().items.filter(function (i) { return !i.done; });
+  zak().items = zostaje;
+  queuePts(PKT_ZAKUPY, ETYKIETA_ZAKUPOW);     // etykieta stala: raz dziennie
+  save(); renderZakupy(); updateTodayTiles(); renderPendingActions();
+  closeModal('zak-modal');
+  showToast(zostaje.length
+    ? ('Zakupy zapisane. Zosta\u0142o ' + zostaje.length + ' rzeczy, kt\u00F3rych nie kupi\u0142e\u015B.')
+    : 'Zakupy zrobione \u2713');
+}
+
+function updateZakTile2() { updateZakTile(); }
+
+function renderZadania() {
+  const el = document.getElementById('zadania-lista'); if (!el) return;
+  const lista = zadaniaNaListe();
+  if (!lista.length) {
+    el.innerHTML = '<div class="zad-sep">Zadania</div>' +
+      '<div class="zad-pusto">Pusto. Dopisz, co masz dzi\u015B do ogarni\u0119cia \u2014 nazwa wystarczy.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="zad-sep">Zadania</div>' + lista.map(function (t) {
+    const st = zadStatus(t);
+    const czas = czasZadania(t.id);
+    const meta = [];
+    if (st !== 'normalne') meta.push('<span class="zad-st ' + st + '">' + st + '</span>');
+    if (t.weekOf) meta.push('<span class="hb-badge">\u2605 tydzie\u0144</span>');
+    if (czas) meta.push('<span class="zad-min">' + czas + '</span>');
+    return '<div class="row zad ' + st + (t.done ? ' zrobione' : '') + '">' +
+      '<div class="zad-chk" onclick="odhaczZadanie(' + t.id + ')">\u2713</div>' +
+      '<div class="row-info">' +
+        '<div class="row-name">' + esc(t.name) + '</div>' +
+        (meta.length ? '<div class="row-meta">' + meta.join(' ') + '</div>' : '') +
+      '</div>' +
+      (t.done ? '' : '<button class="del-btn start" onclick="startNaZadaniu(' + t.id + ')" title="Sesja skupienia">\u25B6</button>') +
+      '<button class="del-btn edit" onclick="edytujZadanie(' + t.id + ')">\u270E</button>' +
+      '<button class="del-btn rm" onclick="usunZadanie(' + t.id + ')">\u2715</button>' +
+    '</div>';
+  }).join('') + bonusHtml();
+}
+
+function bonusHtml() {
+  const liczace = zadaniaLiczace();
+  const otwarte = liczace.filter(function (t) { return !t.done; }).length;
+  const dzisiaj = liczace.filter(zadZrobioneDzis).length;
+  if (!dzisiaj || otwarte) return '';
+  return '<div class="zad-bonus">\u2713 Lista domkni\u0119ta \u2014 +' + BONUS_LISTY + ' PKT</div>';
+}
+
+// Bonus leci za WYCZYSZCZENIE listy, a nie za pojedyncze zadanie. Inaczej
+// jedno trywialne zadanie dziennie bylo by najtanszym zrodlem punktow w apce.
+// Poboczne sa poza rachunkiem — patrz komentarz przy STATUSY.
+function sprawdzBonusListy() {
+  const liczace = zadaniaLiczace();
+  const nalezy = liczace.some(zadZrobioneDzis) && !liczace.some(function (t) { return !t.done; });
+  const i = S.pendingActions.findIndex(function (a) { return a.label === ETYKIETA_BONUSU; });
+  if (nalezy && i < 0) { queuePts(BONUS_LISTY, ETYKIETA_BONUSU); }
+  else if (!nalezy && i >= 0) {
+    S.pendingActions.splice(i, 1);
+    S.todayPts = S.pendingActions.reduce(function (a, x) { return a + x.pts; }, 0);
+    save(); updateHeader(); renderPendingActions();
+  }
+}
+
+function odhaczZadanie(id) {
+  const t = (S.tasks || []).find(function (x) { return x.id === id; }); if (!t) return;
+  t.done = !t.done;
+  t.doneAt = t.done ? Date.now() : null;
+  save();
+  sprawdzBonusListy();
+  renderZadania(); updateTodayTiles();
+  if (document.getElementById('review-modal').classList.contains('open')) renderWeekReview();
+  if (t.done) showToast('Zrobione: ' + t.name);
+}
+
+function renderZadStatus(s) {
+  document.getElementById('zad-status-val').value = s;
+  document.getElementById('zad-status').innerHTML = STATUSY.map(function (o) {
+    return '<div class="meal-slot ' + (o.id === s ? 'on' : '') + '" onclick="renderZadStatus(\'' + o.id + '\')">' + o.lbl + '</div>';
+  }).join('');
+}
+
+function openZadModal() {
+  document.getElementById('zad-edit-id').value = '';
+  document.getElementById('zad-tytul').textContent = 'NOWE ZADANIE';
+  document.getElementById('zad-nazwa').value = '';
+  renderZadStatus('normalne');
+  openModal('zad-modal');
+}
+
+function edytujZadanie(id) {
+  const t = (S.tasks || []).find(function (x) { return x.id === id; }); if (!t) return;
+  document.getElementById('zad-edit-id').value = id;
+  document.getElementById('zad-tytul').textContent = 'EDYTUJ ZADANIE';
+  document.getElementById('zad-nazwa').value = t.name || '';
+  renderZadStatus(zadStatus(t));
+  openModal('zad-modal');
+}
+
+function zapiszZadanie() {
+  const nazwa = document.getElementById('zad-nazwa').value.trim();
+  if (!nazwa) { showToast('Wpisz, co jest do zrobienia.'); return; }
+  const id = document.getElementById('zad-edit-id').value;
+  const status = document.getElementById('zad-status-val').value || 'normalne';
+  if (id) {
+    const t = (S.tasks || []).find(function (x) { return x.id === parseInt(id, 10); });
+    if (t) { t.name = nazwa; t.status = status; }
+  } else {
+    S.tasks.push({ id: Date.now(), name: nazwa, status: status, done: false, doneAt: null, createdAt: Date.now() });
+  }
+  save(); closeModal('zad-modal');
+  sprawdzBonusListy();
+  renderZadania();
+  showToast(id ? 'Zapisane.' : 'Dodane do listy.');
+}
+
+function usunZadanie(id) {
+  const t = (S.tasks || []).find(function (x) { return x.id === id; }); if (!t) return;
+  confirmDlg('Usun\u0105\u0107 "' + t.name + '" z listy?', function () {
+    S.tasks = S.tasks.filter(function (x) { return x.id !== id; });
+    save(); sprawdzBonusListy(); renderZadania();
+    if (document.getElementById('review-modal').classList.contains('open')) renderWeekReview();
+  });
+}
 
 function renderHabits() {
   const el=document.getElementById('habits-list');
@@ -5365,9 +5749,9 @@ function toggleBreak() {
   if (onWork() && focusPaused()) {
     // Wstrzymana sesja + start przerwy = normalna kolejnosc rzeczy.
     // Czas z sesji zapisujemy, zamiast go wyrzucac albo blokowac przerwe.
-    const m = focusElapsedMin();
+    const m = focusElapsedMin(), zadId = S.focusTimer.taskId || null;
     stopFocusInterval(); S.focusTimer = null; save();
-    if (m >= 1) { logFocusSession(m); pomoRollDay(); S.pomoCount = (S.pomoCount || 0) + 1; save();
+    if (m >= 1) { logFocusSession(m, zadId); pomoRollDay(); S.pomoCount = (S.pomoCount || 0) + 1; save();
                   showToast('Zapisano ' + m + ' min i startuję przerwę.'); }
     startBreak(nextBreakKind());
     return;
@@ -5428,11 +5812,11 @@ function bezPrzerw(arr) { return (arr || []).filter(function (x) { return x.kind
 // najszybszy sposob, zeby ktos przestal uzywac licznika.
 function saveWorkNow() {
   if (!onWork()) { showToast('Nie ma czego zapisać.'); return; }
-  const mins = focusElapsedMin();
+  const mins = focusElapsedMin(), zadId = S.focusTimer.taskId || null;
   stopFocusInterval();
   S.focusTimer = null; save();
-  if (mins < 1) { renderFocusTimer(); showToast('Sesja krótsza niż minuta — nic nie zapisałem.'); return; }
-  logFocusSession(mins);
+  if (mins < 1) { renderFocusTimer(); odswiezPasekZadania(); showToast('Sesja krótsza niż minuta — nic nie zapisałem.'); return; }
+  logFocusSession(mins, zadId);
   pomoRollDay(); S.pomoCount = (S.pomoCount || 0) + 1; save();
   renderFocusTimer();
   showToast('Zapisano ' + mins + ' min ✓');
@@ -5444,7 +5828,7 @@ function saveWorkNow() {
 function dropWork() {
   if (!onWork()) { showToast('Nie ma czego odrzucić.'); return; }
   stopFocusInterval();
-  S.focusTimer = null; save(); renderFocusTimer();
+  S.focusTimer = null; save(); renderFocusTimer(); odswiezPasekZadania();
   showToast('Sesja odrzucona — nic nie zapisałem.');
 }
 
@@ -5463,6 +5847,7 @@ function focusTick() {
   if (!t || t.pausedAt) return;
   const left = focusSecondsLeft();
   renderFocusClocks();
+  odswiezPasekZadania();
   // MINUTA PRZED KONCEM. To jest wlasciwe ostrzezenie przy focusie: 15 sekund
   // wystarczy tylko na urwanie zdania w polowie, minuta na domkniecie mysli.
   if (t.kind === 'down' && left > 0 && left <= 60 && !t.ostrz60 && (t.planMin || 0) > 2) {
@@ -5521,8 +5906,9 @@ function finishFocusPhase(cichy) {
   }
 
   const mins = Math.max(1, Math.round(t.planMin || focusElapsedMin()));
+  const zadId = t.taskId || null;
   S.focusTimer = null; save();
-  logFocusSession(mins);
+  logFocusSession(mins, zadId);
   pomoRollDay();
   S.pomoCount = (S.pomoCount || 0) + 1; save();
   renderFocusTimer();
@@ -5559,8 +5945,10 @@ function renderFocusTimer() {
   pw.classList.toggle('act', onWork());
   pb.classList.toggle('act', onBreak());
 
+  const _zad = zadanieSesji();
   document.getElementById('work-lbl').textContent =
-    onWork() ? (focusPaused() ? 'Wstrzymana' : catName) : (_stopwatch ? 'Sesja — bez limitu' : 'Sesja');
+    onWork() ? (focusPaused() ? 'Wstrzymana' : (_zad ? _zad.name : catName))
+             : (_stopwatch ? 'Sesja — bez limitu' : 'Sesja');
   document.getElementById('break-lbl').textContent =
     onBreak() ? (focusPaused() ? 'Wstrzymana' : (S.focusTimer.breakKind === 'long' ? 'Długa przerwa' : 'Przerwa'))
               : (nextBreakKind() === 'long' ? 'Długa przerwa' : 'Przerwa');
@@ -5629,9 +6017,12 @@ function todayFocusMinutes() {
                                    .reduce(function (a, s) { return a + (s.minutes || 0); }, 0);
 }
 
-function logFocusSession(minutes) {
+function logFocusSession(minutes, zadanieId) {
   if (minutes < 1) return;
   const cat = (S.focusCats || []).find(function (c) { return c.id === S.activeFocusCat; }) || (S.focusCats || [])[0];
+  // Zadanie przychodzi argumentem, bo S.focusTimer bywa wyzerowany zanim tu
+  // dojdziemy (finishFocusPhase kasuje go przed zapisem).
+  const zad = zadanieId ? (S.tasks || []).find(function (x) { return x.id === zadanieId; }) : null;
   const now = Date.now();
   // Straznik przed podwojnym zapisem tej samej sesji: przywracanie stanu potrafi
   // wystartowac dwa razy (localStorage, potem IndexedDB), a wtedy ta sama sesja
@@ -5642,12 +6033,14 @@ function logFocusSession(minutes) {
     cat: (cat && cat.name) || 'Praca',
     catColor: (cat && cat.color) || '#3DE1FF',
     catIcon: (cat && cat.icon) || '🔮',
+    taskId: zadanieId || null, taskName: zad ? zad.name : null,
     minutes: minutes, day: new Date().toDateString(), ts: now,
     time: new Date().toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })
   });
   S.focusTimer = null;
-  queuePts(minutes, 'Focus: ' + ((cat && cat.name) || 'Praca') + ' ' + minutes + 'min', false);
+  queuePts(minutes, 'Focus: ' + (zad ? zad.name : ((cat && cat.name) || 'Praca')) + ' ' + minutes + 'min', false);
   save(); renderFocusLogToday(); drawFocusWeekChart(); updateTodayTiles(); renderPendingActions();
+  renderZadania(); odswiezPasekZadania();
 }
 
 // =====================================================================
@@ -6027,7 +6420,7 @@ function renderFocusLogToday() {
     return `<div class="row">
       <div style="width:8px;height:30px;background:${kol};flex-shrink:0;border-radius:1.6px"></div>
       <span style="font-size:20px">${s.catIcon||(brk?'☕':'🔮')}</span>
-      <div class="row-info"><div class="row-name"${brk?' style="color:var(--muted)"':''}>${esc(s.cat)}</div><div class="row-meta">${s.minutes} min · ${s.time}${s.reczna?' · <span class="hb-badge">wpisana ręcznie</span>':''}</div></div>
+      <div class="row-info"><div class="row-name"${brk?' style="color:var(--muted)"':''}>${esc(s.taskName || s.cat)}</div><div class="row-meta">${s.minutes} min · ${s.time}${s.reczna?' · <span class="hb-badge">wpisana ręcznie</span>':''}</div></div>
       <button class="del-btn rm" onclick="deleteFocusSession('${today}',${i})">✕</button>
     </div>`;}).join('') +
     '<div class="trend-foot" style="text-align:left;margin-top:8px">Praca ' + praca + ' min' +
@@ -7250,7 +7643,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-22 08:45';
+const APP_BUILD = '2026-12-22 09:12';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
