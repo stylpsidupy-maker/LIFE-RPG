@@ -56,7 +56,13 @@ body{background:var(--bg);background-image:radial-gradient(125% 80% at 50% -10%,
 ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3.2px}
 
 /* ===================== HEADER ===================== */
-#header{background:var(--surface);border-bottom:var(--px) solid var(--hair);padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;position:sticky;top:0;z-index:100}
+/* Gorny panel z tego samego materialu, co dolny: przezroczysty, matowy
+   od rozmycia, bez niczego bialego. Rozni sie tylko ksztaltem — lezy na
+   calej szerokosci i nie ma zaokraglen, bo przykleja sie do gory ekranu
+   i do krawedzi obudowy. Kreska na dole znikla: byla w jasnym blekicie
+   (--hair), czyli dokladnie tym, co na dolnym panelu rozlewalo sie na
+   iOS w poswiate. Granice niesie teraz sama roznica ostrosci. */
+#header{background:rgba(11,14,26,.58);backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%);border-bottom:none;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;position:sticky;top:0;z-index:100}
 #header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
 .logo{text-shadow:0 0 14px rgba(46,107,255,.45);font-family:'Space Grotesk','Inter','Noto Emoji',sans-serif;font-size:17px;font-weight:700;color:var(--text);letter-spacing:.6px}
 .logo::first-letter{color:var(--accent)}
@@ -71,7 +77,7 @@ body{background:var(--bg);background-image:radial-gradient(125% 80% at 50% -10%,
 #year-bar-fill{height:100%;transition:width .8s;position:relative}
 #year-bar-seasons{position:absolute;inset:0;display:flex}
 .season-seg{height:100%;opacity:.75}
-#year-bar-pointer{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--text);border-radius:1.6px;box-shadow:0 0 0 2px var(--surface),0 0 10px rgba(255,255,255,.5)}
+#year-bar-pointer{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--text);border-radius:1.6px;box-shadow:0 0 0 2px rgba(8,10,20,.8),0 0 10px rgba(255,255,255,.5)}
 #year-info{display:flex;justify-content:space-between;align-items:center;font-size:13.2px;color:var(--muted);margin-top:8px;letter-spacing:.2px}
 #year-day-label{color:var(--text);font-family:'Space Grotesk','Inter','Noto Emoji',sans-serif;font-weight:600;font-size:13.2px}
 #year-pts{font-family:'Space Grotesk','Inter','Noto Emoji',sans-serif;font-size:15.6px;font-weight:700;color:var(--accent3)}
@@ -102,15 +108,22 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 .nav-btn.active .nav-icon{opacity:1;filter:drop-shadow(0 0 9px rgba(46,107,255,.75))}
 
 /* ===================== ZAR TRENINGU ===================== */
-/* Luna rysowana jest cieniem WEWNETRZNYM na pelnoekranowej warstwie:
-   daje winiete przy krawedziach bez zadnego gradientu w srodku, wiec
-   tresc pod spodem nie zmienia koloru. `pointer-events:none`, bo
-   warstwa lezy nad wszystkim i inaczej zjadalaby tapniecia. */
-#zar{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .8s ease;
-  box-shadow:inset 0 0 55px 2px rgba(255,86,38,.62),inset 0 0 130px 22px rgba(206,30,12,.44),inset 0 0 240px 70px rgba(120,12,6,.30)}
-#zar.on{opacity:1;animation:zarPuls 3.6s ease-in-out infinite}
+/* Rozgrzewa sie SAM DOLNY PANEL, a nie caly ekran. Zar siedzi na wlasnej
+   warstwie `::after`, zeby pulsowac niezaleznie: pulsowanie przezroczystoscia
+   calego #nav wygaszaloby razem z nim ikony i podpisy. Warstwa lezy pod
+   przyciskami (one maja z-index:1) i jest przycinana przez `overflow:hidden`
+   panelu, wiec trzyma sie jego ksztaltu.
+   Zarzewie jest u DOLU (`at 50% 120%`) i rozchodzi sie w gore — tak zachowuje
+   sie zar, a nie rownomierna poswiata.
+   Natezenie: 30% ponizej pierwszej wersji (.62/.44/.30 -> .43/.31/.21). */
+#nav::after{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .8s ease;
+  background:radial-gradient(130% 150% at 50% 120%,rgba(255,86,38,.43),rgba(206,30,12,.21) 52%,rgba(120,12,6,0) 82%)}
+#nav.zar::after{opacity:1;animation:zarPuls 3.6s ease-in-out infinite}
+/* Poswiata na zewnatrz panelu, zeby zar bylo widac katem oka. Nie pulsuje:
+   dwie rzeczy pulsujace osobno czytaja sie jak usterka. */
+#nav.zar{box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 0 26px rgba(206,30,12,.21),0 6px 20px rgba(0,0,0,.45)}
 @keyframes zarPuls{0%,100%{opacity:.72}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#zar.on{animation:none}}
+@media (prefers-reduced-motion:reduce){#nav.zar::after{animation:none}}
 
 /* ===================== ZAMKNIECIE CWICZENIA ===================== */
 .zam-btn{display:block;width:100%;margin-top:6px;padding:10px;background:var(--accent-soft);color:var(--accent);border:none;border-radius:7.2px;font-size:11px;font-weight:700;letter-spacing:.7px;cursor:pointer;font-family:'Inter','Noto Emoji',sans-serif}
@@ -1543,10 +1556,6 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   <button class="btn" onclick="commitDay()">✓ ZAPISZ I ZAKOŃCZ DZIEŃ</button>
 </div></div>
 
-<!-- Zar: czerwona luna przy krawedziach, gdy trwa sesja treningowa.
-     Lezy nad trescia, ale ma przezroczysty srodek, wiec cyfry i
-     przyciski czyta sie tak samo dobrze. -->
-<div id="zar" aria-hidden="true"></div>
 <div id="toast"></div>
 
 <!-- ALARM: koniec sesji/przerwy. Zostaje na ekranie, dopoki nie wyciszysz —
@@ -3612,11 +3621,12 @@ function zamknijCwiczenie(exId) {
   showToast('Zamkni\u0119te na ' + plSerieMc(zrobione.length) + '.');
 }
 
-// Zar wlacza sie na KAZDYM ekranie, dopoki sesja trwa — po to, zeby po
-// wyjsciu z zakladki treningu dalej bylo widac, ze trening jest w toku.
+// Zar wlacza sie na KAZDYM ekranie, dopoki sesja trwa — dolny panel jest
+// wszedzie ten sam, wiec po wyjsciu z zakladki treningu dalej widac, ze
+// trening jest w toku.
 function odswiezZar() {
-  const el = document.getElementById('zar');
-  if (el) el.classList.toggle('on', !!(S.session && S.session.plan));
+  const el = document.getElementById('nav');
+  if (el) el.classList.toggle('zar', !!(S.session && S.session.plan));
 }
 
 let _mpOtwarte = false;
@@ -7746,7 +7756,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-28 20:26';
+const APP_BUILD = '2026-12-28 20:31';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
