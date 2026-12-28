@@ -47,7 +47,7 @@
   --glow-mg:0 0 18px rgba(255,61,154,.45);
 
   /* --- RYTM (jeden gutter, jeden gap) --- */
-  --pad:14px; --gap:10px; --navh:72px;
+  --pad:14px; --gap:10px; --navh:81px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);background-image:radial-gradient(125% 80% at 50% -10%,rgba(46,107,255,.18),rgba(8,10,20,0) 62%),radial-gradient(90% 60% at 100% 100%,rgba(164,91,255,.12),rgba(8,10,20,0) 58%);background-attachment:fixed;color:var(--text);font-family:'Inter','Noto Emoji',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -78,10 +78,15 @@ body{background:var(--bg);background-image:radial-gradient(125% 80% at 50% -10%,
 
 /* ===================== DOLNA NAWIGACJA ===================== */
 /* Plaskie szklo: panel nie dotyka krawedzi ekranu, tlo przewija sie pod
-   nim i jest widoczne przez rozmycie. Zero modelowania swiatlem — tlo
-   jest jednolite, krawedz ma ta sama jasnosc dookola, a cien tylko
-   oddziela panel od tresci, zamiast go unosic. */
-#nav{display:flex;position:fixed;z-index:99;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding:5px;gap:2px;border-radius:24px;border:none;background:rgba(255,255,255,.07);backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 6px 20px rgba(0,0,0,.45)}
+   nim i jest widoczne przez rozmycie.
+   NIC BIALEGO. Zarowno welon tla, jak i obwodka na bialym dawaly na
+   telefonie jasna poswiate po obrysie — iOS rozjasnia krawedz elementu
+   z backdrop-filter, wiec kazdy bialy piksel na niej sie rozlewa.
+   Tlo przyciemnia (kolor panelu, nie biel), obwodki nie ma wcale,
+   ksztalt niesie cien i sama ostrosc tresci poza panelem.
+   Nasycenie zjechalo z 190% na 135% — przy wyzszych wartosciach
+   rozmyte kolory same zaczynaja swiecic przez szklo. */
+#nav{display:flex;position:fixed;z-index:99;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding:9.5px 5px;gap:2px;border-radius:24px;border:none;background:rgba(11,14,26,.58);backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%);box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .nav-btn{flex:1;min-width:0;padding:7px 2px 6px;background:none;border:none;border-radius:20px;position:relative;color:var(--muted);cursor:pointer;font-family:'Inter','Noto Emoji',sans-serif;font-size:12px;font-weight:600;letter-spacing:.2px;line-height:1.3;text-align:center;transition:color .18s,background .18s;display:flex;flex-direction:column;align-items:center;gap:3px;overflow:hidden}
 .nav-btn.active{color:var(--accent)}
 .nav-icon{font-size:19px;display:block;line-height:1;color:inherit;opacity:.75;transition:opacity .18s}
@@ -7654,7 +7659,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-28 19:57';
+const APP_BUILD = '2026-12-28 20:01';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
