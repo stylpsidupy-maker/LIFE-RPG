@@ -101,6 +101,20 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 .nav-icon{font-size:19px;display:block;line-height:1;color:inherit;opacity:.75;transition:opacity .18s}
 .nav-btn.active .nav-icon{opacity:1;filter:drop-shadow(0 0 9px rgba(46,107,255,.75))}
 
+/* ===================== ZAR TRENINGU ===================== */
+/* Luna rysowana jest cieniem WEWNETRZNYM na pelnoekranowej warstwie:
+   daje winiete przy krawedziach bez zadnego gradientu w srodku, wiec
+   tresc pod spodem nie zmienia koloru. `pointer-events:none`, bo
+   warstwa lezy nad wszystkim i inaczej zjadalaby tapniecia. */
+#zar{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .8s ease;
+  box-shadow:inset 0 0 55px 2px rgba(255,86,38,.62),inset 0 0 130px 22px rgba(206,30,12,.44),inset 0 0 240px 70px rgba(120,12,6,.30)}
+#zar.on{opacity:1;animation:zarPuls 3.6s ease-in-out infinite}
+@keyframes zarPuls{0%,100%{opacity:.72}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#zar.on{animation:none}}
+
+/* ===================== ZAMKNIECIE CWICZENIA ===================== */
+.zam-btn{display:block;width:100%;margin-top:6px;padding:10px;background:var(--accent-soft);color:var(--accent);border:none;border-radius:7.2px;font-size:11px;font-weight:700;letter-spacing:.7px;cursor:pointer;font-family:'Inter','Noto Emoji',sans-serif}
+
 /* ===================== STRONY ===================== */
 .page{display:none;padding:16px var(--pad) calc(var(--navh) + 28px);animation:fadeIn .22s ease}
 .page.active{display:block}
@@ -416,7 +430,16 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 .exvol-lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exvol-foot{font-size:13.2px;color:var(--muted);margin-top:10px;text-align:center}
 
-.mp-blok{margin-top:14px;border:var(--px) dashed rgba(164,91,255,.45);background:var(--accent5-soft);border-radius:var(--r-md);padding:12px}
+/* Blok miedzyplanowych: zadnej ramki i zadnego tla. Domyslnie to jeden
+   wiersz, bo w 95% wejsc w plan nic sie tu nie dorzuca, a wczesniejsza
+   wersja zjadala pol ekranu miedzy ostatnim cwiczeniem a koncem treningu. */
+.mp-blok{margin-top:6px}
+.mp-wiersz{display:flex;align-items:center;gap:9px;width:100%;padding:12px 4px;background:none;border:none;border-radius:10px;color:var(--accent5);font-family:'Inter','Noto Emoji',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left}
+.mp-nazwa{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-licz{flex-shrink:0;min-width:20px;padding:1px 6px;border-radius:6px;background:var(--accent5-soft);color:var(--accent5);font-size:11.5px;font-weight:700;text-align:center}
+.mp-strz{flex-shrink:0;font-size:11px;transition:transform .22s}
+.mp-strz.open{transform:rotate(180deg)}
+.mp-roz{padding:0 4px 6px}
 .mp-tyt{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent5);font-weight:700}
 .mp-opis{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px}
 .mp-lista{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -1520,6 +1543,10 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   <button class="btn" onclick="commitDay()">✓ ZAPISZ I ZAKOŃCZ DZIEŃ</button>
 </div></div>
 
+<!-- Zar: czerwona luna przy krawedziach, gdy trwa sesja treningowa.
+     Lezy nad trescia, ale ma przezroczysty srodek, wiec cyfry i
+     przyciski czyta sie tak samo dobrze. -->
+<div id="zar" aria-hidden="true"></div>
 <div id="toast"></div>
 
 <!-- ALARM: koniec sesji/przerwy. Zostaje na ekranie, dopoki nie wyciszysz —
@@ -1767,6 +1794,9 @@ function save() {
   }
   // Also write to IndexedDB — survives browser history clearing on iOS
   saveToIDB(data);
+  // Kazda zmiana stanu moze zaczac albo skonczyc sesje, a save() jest
+  // jedynym miejscem, przez ktore przechodza wszystkie bez wyjatku.
+  try { odswiezZar(); } catch (e) {}
 }
 
 // ── IndexedDB layer ──────────────────────────────────────────────────
@@ -3561,12 +3591,51 @@ function openMpWlasne() {
   document.getElementById('ex-plan-sel').value = PLAN_MP;
 }
 
+// Miejscownik: "na 1 serii", "na 3 seriach".
+function plSerieMc(n) { return n === 1 ? '1 serii' : n + ' seriach'; }
+
+// Zamyka cwiczenie na tylu seriach, ile naprawde zostalo zrobionych.
+// Nieodhaczone serie sa USUWANE z dzisiejszego zestawu, a nie oznaczane
+// jakas nowa flaga: dzieki temu "komplet serii" dalej znaczy to samo w
+// calej aplikacji (zielona nazwa, objetosc, historia, punkty) i nie
+// powstaje drugie pojecie ukonczenia, ktore trzeba by wszedzie obsluzyc.
+// Plan cwiczenia zostaje nietkniety — jutro wraca komplet serii.
+function zamknijCwiczenie(exId) {
+  const arr = S.currentSets[S.currentPlan] && S.currentSets[S.currentPlan][exId];
+  if (!arr) return;
+  const zrobione = arr.filter(function (s) { return s.done; });
+  if (!zrobione.length) { showToast('Odhacz najpierw cho\u0107 jedn\u0105 seri\u0119.'); return; }
+  if (zrobione.length === arr.length) { showToast('To \u0107wiczenie ma ju\u017c komplet.'); return; }
+  S.currentSets[S.currentPlan][exId] = zrobione;
+  save();
+  renderExercises();
+  showToast('Zamkni\u0119te na ' + plSerieMc(zrobione.length) + '.');
+}
+
+// Zar wlacza sie na KAZDYM ekranie, dopoki sesja trwa — po to, zeby po
+// wyjsciu z zakladki treningu dalej bylo widac, ze trening jest w toku.
+function odswiezZar() {
+  const el = document.getElementById('zar');
+  if (el) el.classList.toggle('on', !!(S.session && S.session.plan));
+}
+
+let _mpOtwarte = false;
+function przelaczMp() { _mpOtwarte = !_mpOtwarte; renderExercises(); }
+
 function pulaMiedzyplanowa() {
   const pula = miedzyplanowe();
-  // Blok pokazuje sie ZAWSZE, takze pusty: bez tego nie ma skad sie dowiedziec,
-  // ze cos takiego w ogole istnieje.
-  return '<div class="mp-blok">' +
-    '<div class="mp-tyt">\u2605 Mi\u0119dzyplanowe \u2014 do dorzucenia</div>' +
+  const wziete = pula.filter(function (e) { return jestDorzucone(S.currentPlan, e.id); }).length;
+  // Wiersz pokazuje sie ZAWSZE, takze przy pustej puli: bez tego nie ma skad
+  // sie dowiedziec, ze cos takiego w ogole istnieje. Ale to JEDEN wiersz —
+  // opis, pula i przyciski wjezdzaja dopiero po tapnieciu.
+  const wiersz = '<button class="mp-wiersz" onclick="przelaczMp()">' +
+    '<span>\u2605</span>' +
+    '<span class="mp-nazwa">Dorzu\u0107 \u0107wiczenie na dzi\u015B</span>' +
+    (wziete ? '<span class="mp-licz">' + wziete + '</span>' : '') +
+    '<span class="mp-strz' + (_mpOtwarte ? ' open' : '') + '">\u25BC</span>' +
+    '</button>';
+  if (!_mpOtwarte) return '<div class="mp-blok">' + wiersz + '</div>';
+  return '<div class="mp-blok">' + wiersz + '<div class="mp-roz">' +
     '<div class="mp-opis">Nie nale\u017C\u0105 do \u017Cadnego planu i le\u017C\u0105 pod ka\u017Cdym. Tapni\u0119cie dok\u0142ada \u0107wiczenie do <b>dzisiejszego</b> treningu \u2014 jutro plan wygl\u0105da jak zwykle.</div>' +
     (pula.length
       ? '<div class="mp-lista">' + pula.map(function (ex) {
@@ -3579,7 +3648,7 @@ function pulaMiedzyplanowa() {
     '<div class="mp-akcje">' +
       '<button class="mp-btn pelny" onclick="openMpLib()">\u2295 Z biblioteki</button>' +
       '<button class="mp-btn" onclick="openMpWlasne()">\u2295 W\u0142asne</button>' +
-    '</div></div>';
+    '</div></div></div>';
 }
 
 function getExercises(planId) {
@@ -4244,7 +4313,14 @@ function renderExercises() {
     if (!S.currentSets[S.currentPlan][ex.id]) {
       const prev = lastMap[ex.id] || null;
       const src = prev ? prev.filter(s => s.type !== 'warm') : null;
-      const n = (src && src.length) ? src.length : ex.sets;
+      // Liczba serii na dzis: plan cwiczenia jest PODLOGA, a poprzedni
+      // trening moze ja tylko podniesc. Wczesniej brana byla sama liczba
+      // serii z ostatniego razu, wiec jedno skrocenie treningu zostawalo
+      // na zawsze: 4 serie -> zrobione 2 -> nastepnym razem plan oferuje
+      // juz tylko 2 i tak w dol. Z przyciskiem "Zakoncz cwiczenie" bylby
+      // to jeden tap do trwalego okrojenia planu.
+      const planowane = ex.sets || 1;
+      const n = Math.max(planowane, (src && src.length) ? src.length : 0);
       const czas = exMode(ex) === 'time';
       S.currentSets[S.currentPlan][ex.id] = Array.from({length:n}, (_,i) => {
         const p = src && src[i];
@@ -4271,9 +4347,6 @@ function renderExercises() {
     const gosc = ex.planId === PLAN_MP;
     return `<div class="ex-card${gosc?' mp':''}" id="exc-${ex.id}" data-exid="${ex.id}">
       <div class="ex-head" onclick="toggleEx('${ex.id}')">
-        <div style="padding:0 8px 0 0;color:var(--muted);font-size:20px;cursor:grab;touch-action:none" 
-             onmousedown="startDrag(event,'${ex.id}')" ontouchstart="startDrag(event,'${ex.id}')"
-             onclick="event.stopPropagation()">⠿</div>
         <div style="flex:1;min-width:0">
           <div class="ex-name" style="${allDone?'color:var(--accent)':''}">${allDone?'✓ ':''}${exIco(ex.icon)} ${esc(ex.name)}${gosc?'<span class="mp-znak">międzyplanowe</span>':''}</div>
           ${(function(){ const kiedy=odKiedyTekst(ostatnioRobione(ex.id));
@@ -4284,6 +4357,9 @@ function renderExercises() {
           <button class="del-btn edit" onclick="event.stopPropagation();editExerciseAny('${ex.id}',${!!custom})">✎</button>
           <button class="del-btn rm" onclick="event.stopPropagation();${gosc?`cofnijDorzucenie('${ex.id}')`:`deleteExerciseAny('${ex.id}',${!!custom})`}">✕</button>
           <span class="ex-toggle${_otwarte.indexOf('ebody-'+ex.id)>=0?' open':''}" id="etog-${ex.id}">▼</span>
+          <div class="ex-uchwyt" style="padding:0 0 0 5px;color:var(--muted);font-size:20px;cursor:grab;touch-action:none"
+               onmousedown="startDrag(event,'${ex.id}')" ontouchstart="startDrag(event,'${ex.id}')"
+               onclick="event.stopPropagation()">⠿</div>
         </div>
       </div>
       <div class="ex-body${_otwarte.indexOf('ebody-'+ex.id)>=0?' open':''}" id="ebody-${ex.id}">
@@ -4305,6 +4381,8 @@ function renderExercises() {
           </tbody>
         </table>
         <button class="add-set-btn" onclick="addSet('${ex.id}')">+ seria</button>
+        ${(sets.some(s=>s.done) && sets.some(s=>!s.done))
+          ? `<button class="zam-btn" onclick="event.stopPropagation();zamknijCwiczenie('${ex.id}')">✓ ZAKOŃCZ ĆWICZENIE</button>` : ''}
         <button class="ex-hist-btn" onclick="event.stopPropagation();openExHistory('${ex.id}')">📈 HISTORIA TEGO ĆWICZENIA</button>
       </div>
     </div>`;
@@ -7668,7 +7746,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-28 20:05';
+const APP_BUILD = '2026-12-28 20:26';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
@@ -7851,6 +7929,9 @@ function init(){
   renderToday();
   renderNutrition();
   closeStaleSession();
+  // Zar po przeladowaniu: save() moze dzis juz nie przyjsc, a sesja
+  // przezywa restart apki — bez tego wracasz do treningu bez luny.
+  odswiezZar();
   restoreFocusTimer();
   restoreSetTimer();
   restoreRest();
