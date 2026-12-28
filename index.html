@@ -108,22 +108,27 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 .nav-btn.active .nav-icon{opacity:1;filter:drop-shadow(0 0 9px rgba(46,107,255,.75))}
 
 /* ===================== ZAR TRENINGU ===================== */
-/* Rozgrzewa sie SAM DOLNY PANEL, a nie caly ekran. Zar siedzi na wlasnej
-   warstwie `::after`, zeby pulsowac niezaleznie: pulsowanie przezroczystoscia
-   calego #nav wygaszaloby razem z nim ikony i podpisy. Warstwa lezy pod
-   przyciskami (one maja z-index:1) i jest przycinana przez `overflow:hidden`
-   panelu, wiec trzyma sie jego ksztaltu.
-   Zarzewie jest u DOLU (`at 50% 120%`) i rozchodzi sie w gore — tak zachowuje
-   sie zar, a nie rownomierna poswiata.
+/* Rozgrzewa sie SAM DOLNY PANEL, a nie caly ekran, i to wokol ikony TRENING.
+   Zar siedzi na wlasnej warstwie `::after`, zeby pulsowac niezaleznie:
+   pulsowanie przezroczystoscia calego #nav wygaszaloby razem z nim ikony i
+   podpisy. Warstwa lezy pod przyciskami (one maja z-index:1) i jest przycinana
+   przez `overflow:hidden` panelu, wiec trzyma sie jego ksztaltu.
+   `--zar-x` to srodek przycisku TRENING, liczony z jego realnego polozenia
+   (patrz odswiezZar). Wpisana na sztywno wartosc rozjechalaby sie przy kazdej
+   zmianie liczby zakladek.
    Natezenie: 30% ponizej pierwszej wersji (.62/.44/.30 -> .43/.31/.21). */
+#nav{--zar-x:30%}
 #nav::after{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .8s ease;
-  background:radial-gradient(130% 150% at 50% 120%,rgba(255,86,38,.43),rgba(206,30,12,.21) 52%,rgba(120,12,6,0) 82%)}
-#nav.zar::after{opacity:1;animation:zarPuls 3.6s ease-in-out infinite}
-/* Poswiata na zewnatrz panelu, zeby zar bylo widac katem oka. Nie pulsuje:
-   dwie rzeczy pulsujace osobno czytaja sie jak usterka. */
-#nav.zar{box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 0 26px rgba(206,30,12,.21),0 6px 20px rgba(0,0,0,.45)}
-@keyframes zarPuls{0%,100%{opacity:.72}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#nav.zar::after{animation:none}}
+  background:radial-gradient(62% 155% at var(--zar-x) 46%,rgba(255,86,38,.43),rgba(206,30,12,.21) 44%,rgba(120,12,6,0) 78%)}
+#nav.zar::after{opacity:1;animation:zarPuls 3.6s ease-in-out infinite;transform-origin:var(--zar-x) 46%}
+/* Sama ikona tez sie rozgrzewa — zar ma miec zrodlo, a nie zaczynac sie znikad.
+   Dwa id w selektorze biora gore nad niebieska poswiata `.nav-btn.active`,
+   wiec w trakcie treningu ikona swieci na czerwono takze na swojej zakladce. */
+#nav.zar #nav-workout .nav-icon{opacity:1;filter:drop-shadow(0 0 10px rgba(255,86,38,.85))}
+/* Puls idzie NA BOKI: rozciaga sie w poziomie mocniej niz w pionie, bo panel
+   jest niski i rozrost w gore uciekalby pod `overflow:hidden`. */
+@keyframes zarPuls{0%,100%{opacity:.68;transform:scale(1,1)}50%{opacity:1;transform:scale(1.3,1.06)}}
+@media (prefers-reduced-motion:reduce){#nav.zar::after{animation:none;opacity:.85}}
 
 /* ===================== ZAMKNIECIE CWICZENIA ===================== */
 .zam-btn{display:block;width:100%;margin-top:6px;padding:10px;background:var(--accent-soft);color:var(--accent);border:none;border-radius:7.2px;font-size:11px;font-weight:700;letter-spacing:.7px;cursor:pointer;font-family:'Inter','Noto Emoji',sans-serif}
@@ -3626,7 +3631,16 @@ function zamknijCwiczenie(exId) {
 // trening jest w toku.
 function odswiezZar() {
   const el = document.getElementById('nav');
-  if (el) el.classList.toggle('zar', !!(S.session && S.session.plan));
+  if (!el) return;
+  // Srodek przycisku TRENING w procentach szerokosci panelu. Procent, a nie
+  // piksele, wiec raz policzona wartosc przezywa obrot ekranu: przyciski maja
+  // flex:1, czyli dziela szerokosc proporcjonalnie.
+  const btn = document.getElementById('nav-workout');
+  if (btn) {
+    const rp = el.getBoundingClientRect(), rb = btn.getBoundingClientRect();
+    if (rp.width > 0) el.style.setProperty('--zar-x', ((rb.left + rb.width / 2 - rp.left) / rp.width * 100).toFixed(2) + '%');
+  }
+  el.classList.toggle('zar', !!(S.session && S.session.plan));
 }
 
 let _mpOtwarte = false;
@@ -7756,7 +7770,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-28 20:39';
+const APP_BUILD = '2026-12-28 20:43';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
