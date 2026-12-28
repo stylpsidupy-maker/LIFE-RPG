@@ -86,8 +86,17 @@ body{background:var(--bg);background-image:radial-gradient(125% 80% at 50% -10%,
    ksztalt niesie cien i sama ostrosc tresci poza panelem.
    Nasycenie zjechalo z 190% na 135% — przy wyzszych wartosciach
    rozmyte kolory same zaczynaja swiecic przez szklo. */
-#nav{display:flex;position:fixed;z-index:99;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding:9.5px 5px;gap:2px;border-radius:24px;border:none;background:rgba(11,14,26,.58);backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%);box-shadow:0 6px 20px rgba(0,0,0,.45)}
-.nav-btn{flex:1;min-width:0;padding:7px 2px 6px;background:none;border:none;border-radius:20px;position:relative;color:var(--muted);cursor:pointer;font-family:'Inter','Noto Emoji',sans-serif;font-size:12px;font-weight:600;letter-spacing:.2px;line-height:1.3;text-align:center;transition:color .18s,background .18s;display:flex;flex-direction:column;align-items:center;gap:3px;overflow:hidden}
+#nav{display:flex;position:fixed;z-index:99;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding:9.5px 5px;gap:2px;border-radius:24px;border:none;background:transparent;overflow:hidden;/* Ciemny pierscien od wewnatrz to pas bezpieczenstwa: maluje sie PO
+   warstwie rozmycia, wiec gdyby WebKit mimo wszystko zostawil jasna
+   linie na krawedzi, zostanie nia zakryta. W ciemnym motywie sam w
+   sobie jest niewidoczny. */
+box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
+/* Rozmycie siedzi TU, a nie na #nav. Warstwa wystaje 1.5 px poza panel,
+   wiec jasna linia, ktora WebKit rysuje na krawedzi filtra, wypada poza
+   obszarem panelu i zostaje przycieta przez `overflow:hidden` wyzej.
+   Promien 26 px = 24 px panelu + te 1.5 px, zeby rog mial ten sam ksztalt. */
+#nav::before{content:'';position:absolute;inset:-1.5px;z-index:0;border-radius:26px;pointer-events:none;background:rgba(11,14,26,.58);backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%)}
+.nav-btn{flex:1;min-width:0;padding:7px 2px 6px;background:none;border:none;border-radius:20px;position:relative;z-index:1;color:var(--muted);cursor:pointer;font-family:'Inter','Noto Emoji',sans-serif;font-size:12px;font-weight:600;letter-spacing:.2px;line-height:1.3;text-align:center;transition:color .18s,background .18s;display:flex;flex-direction:column;align-items:center;gap:3px;overflow:hidden}
 .nav-btn.active{color:var(--accent)}
 .nav-icon{font-size:19px;display:block;line-height:1;color:inherit;opacity:.75;transition:opacity .18s}
 .nav-btn.active .nav-icon{opacity:1;filter:drop-shadow(0 0 9px rgba(46,107,255,.75))}
@@ -7659,7 +7668,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-28 20:01';
+const APP_BUILD = '2026-12-28 20:05';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
