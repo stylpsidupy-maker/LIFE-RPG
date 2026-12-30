@@ -4373,8 +4373,7 @@ function renderWorkout() {
   renderWorkoutWeekStats();
   if (workoutView === "plans") { renderPlanPicker(); return; }
   renderPlanHead();
-  renderExercises();
-  renderFinishButton();
+  renderExercises();    // rysuje tez przycisk zakonczenia
 }
 
 // =====================================================================
@@ -4514,6 +4513,22 @@ function renderFinishButton() {
   const przerwij = (S.session && S.session.plan === S.currentPlan)
     ? '<button class="btn sm b4" style="margin-top:8px" onclick="przerwijTrening()">Przerwij trening bez zapisu</button>'
     : '';
+  // Nie ma czego konczyc, jesli sie nie zaczelo. Przycisk "ZAKONCZ TRENING"
+  // nad pustym planem zapisywal trening z zerem serii: wpis w historii,
+  // punkty i zaliczony dzien za nic. Zamiast przycisku idzie jedna linijka,
+  // zeby nie wygladalo to na brak albo blad.
+  // CARDIO jest wyjatkiem: tam nie ma serii do odhaczenia, caly trening to
+  // formularz na tym ekranie, wiec przycisk jest jedyna droga do zapisu.
+  if (S.currentPlan !== 'cardio') {
+    const sety = S.currentSets[S.currentPlan] || {};
+    const cokolwiek = getExercises(S.currentPlan).some(function (ex) {
+      return (sety[ex.id] || []).some(function (s) { return s.done; });
+    });
+    if (!cokolwiek) {
+      wrap.innerHTML = `<div style="font-size:15.6px;color:var(--muted);text-align:center;padding:4px 0">Odhacz pierwszą serię, żeby móc zakończyć trening.</div>${infoStr}`;
+      return;
+    }
+  }
   wrap.innerHTML = `<button class="btn" onclick="finishWorkout()">✓ ZAKOŃCZ TRENING</button>${przerwij}${infoStr}`;
 }
 
@@ -4718,7 +4733,18 @@ function lastSetLabelFrom(prev, idx) {
   return s.reps + '×' + s.weight + ' kg';
 }
 
+// Przycisk "ZAKONCZ TRENING" zalezy dokladnie od tych samych danych, co
+// lista cwiczen, ale mieszka POZA jej kontenerem. Kazde odhaczenie serii
+// wolalo samo renderExercises(), wiec przycisk zostawal z poprzedniego
+// renderu — po odhaczeniu pierwszej serii dalej go nie bylo. Opakowanie
+// zamiast dopisku na koncu, bo renderCwiczenia ma trzy wyjscia (cardio,
+// pusty plan, zwykla lista) i dopisek przy jednym z nich i tak by wypadl.
 function renderExercises() {
+  renderCwiczenia();
+  renderFinishButton();
+}
+
+function renderCwiczenia() {
   const container=document.getElementById('workout-content');
   // Ktore karty sa rozwiniete — stan zyje w klasie CSS, a nie w danych,
   // wiec przebudowa HTML-a by go zgubila.
@@ -8231,7 +8257,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-30 15:55';
+const APP_BUILD = '2026-12-30 21:07';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
