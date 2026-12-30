@@ -1627,6 +1627,24 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   </div>
 </div></div>
 
+<!-- KRZYZYK NA PLANIE: schowaj / usun / anuluj. Przyciski jeden pod drugim,
+     bo trzy obok siebie na telefonie sa za ciasne, a "USUN NA ZAWSZE" musi
+     sie zmiescic w calosci — skrot w tym miejscu to proszenie sie o pomylke. -->
+<div class="overlay" id="plan-usun-modal">
+<div class="modal" style="padding-bottom:20px">
+  <div class="modal-title" style="color:var(--accent4)">PLAN: <span id="plan-usun-nazwa"></span></div>
+  <div id="plan-usun-opis" style="font-size:15.6px;color:var(--text);margin-bottom:18px;line-height:1.7"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <!-- Trzy rozne wagi: blekit = bezpieczne i najczestsze, czerwien =
+         nieodwracalne, szarosc = wyjscie. Bazowy .btn jest PELNY niebieski,
+         wiec ANULUJ musi nadpisac tlo, a nie tylko obwodke — inaczej wyjscie
+         jest najglosniejszym przyciskiem w oknie o kasowaniu. -->
+    <button class="btn b2" style="margin-top:0" onclick="planUsunWybor('schowaj')">SCHOWAJ</button>
+    <button class="btn b4" style="margin-top:0" onclick="planUsunWybor('usun')">USUŃ NA ZAWSZE</button>
+    <button class="btn" style="margin-top:0;background:var(--card2);color:var(--muted);box-shadow:none" onclick="closeModal('plan-usun-modal')">ANULUJ</button>
+  </div>
+</div></div>
+
 <!-- END DAY MODAL -->
 <div class="overlay" id="endday-modal">
 <div class="modal">
@@ -2040,6 +2058,7 @@ function applyMigrations(parsed) {
   if (!parsed.records) parsed.records = {};
   if (!parsed.cardioRecords) parsed.cardioRecords = {};
   if (!parsed.deletedBuiltins) parsed.deletedBuiltins = [];
+  if (!parsed.usunietePlany) parsed.usunietePlany = [];
   if (!parsed.sleepLog) parsed.sleepLog = {};
   if (!parsed.remSent) parsed.remSent = {};
   if (!parsed.zakupy) parsed.zakupy = { items: [], historia: {} };
@@ -2132,8 +2151,11 @@ function applyMigrations(parsed) {
     // nowe plany (NOGI, BRZUCH) dla istniejacych instalacji
     if (!parsed.workoutPlans) parsed.workoutPlans = def.workoutPlans;
     const havePlans = new Set(parsed.workoutPlans.map(p => p.id));
+    // Plan skasowany swiadomie NIE wraca. Bez tego warunku kazde otwarcie
+    // apki odtwarzaloby wbudowany plan, ktory uzytkownik usunal.
+    const skasowanePlany = new Set(parsed.usunietePlany || []);
     def.workoutPlans.forEach((p, i) => {
-      if (!havePlans.has(p.id)) {
+      if (!havePlans.has(p.id) && !skasowanePlany.has(p.id)) {
         parsed.workoutPlans.splice(Math.min(i, parsed.workoutPlans.length), 0, Object.assign({}, p));
       }
     });
@@ -4052,34 +4074,81 @@ let _planDrag = null;
 
 function _planXY(e) { const t = e.touches && e.touches[0]; return { x: t ? t.clientX : e.clientX, y: t ? t.clientY : e.clientY }; }
 
+// Jeden gest, trzy mozliwe znaczenia, zaleznie od tego, czy jestesmy juz w
+// trybie edycji:
+//   poza edycja: przytrzymanie 430 ms -> wejscie w tryb edycji (i od razu
+//                mozna ciagnac dalej tym samym palcem), ruch -> scroll listy;
+//   w edycji:    przytrzymanie 260 ms albo ruch -> przestawianie kafelka,
+//                krotkie tapniecie -> WYJSCIE z trybu edycji.
+// Progi sa rozne celowo: wejscie musi byc trudne, zeby scroll i zwykle
+// tapniecie go nie wywolywaly, a w srodku trybu nie ma juz z czym kolidowac
+// i dluzsze trzymanie przed kazdym przestawieniem tylko meczy.
 function planPress(e, id) {
-  if (_planyEdycja) { planDragStart(e, id); return; }
   const p0 = _planXY(e);
+  const wEdycji = _planyEdycja;
+  let ruszony = false, przejete = false;
   _planDlugieWyzwolone = false;
   clearTimeout(_planLongTimer);
+
+  const zdejmij = function () {
+    clearTimeout(_planLongTimer);
+    document.removeEventListener('mousemove', ruch);
+    document.removeEventListener('mouseup', puszczenie);
+    document.removeEventListener('touchmove', ruch);
+    document.removeEventListener('touchend', puszczenie);
+  };
+
+  const ruch = function (ev) {
+    const p = _planXY(ev);
+    if (Math.abs(p.x - p0.x) <= 8 && Math.abs(p.y - p0.y) <= 8) return;
+    ruszony = true;
+    zdejmij();
+    if (wEdycji) { przejete = true; planDragStart(ev, id); }
+  };
+
+  const puszczenie = function () {
+    zdejmij();
+    if (przejete || ruszony) return;
+    // Tapniecie na kafelku w trybie edycji konczy tryb — tak samo jak
+    // tapniecie obok. Flaga jest po to, zeby `click` lecacy zaraz po tym
+    // mouseupie nie otworzyl planu, z ktorego wlasnie wyszlismy.
+    if (wEdycji && !_planDlugieWyzwolone) {
+      _planDlugieWyzwolone = true;
+      wyjdzZEdycjiPlanow();
+    }
+  };
+
   _planLongTimer = setTimeout(function () {
-    _planDlugieWyzwolone = true;        // zeby tapniecie po przytrzymaniu nie otworzylo planu
+    przejete = true;
+    zdejmij();
+    if (wEdycji) { planDragStart(e, id); return; }
+    _planDlugieWyzwolone = true;
     _planyEdycja = true;
     try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
     renderPlanPicker();
-  }, 430);
-  // Palec, ktory jedzie, scrolluje liste — a nie zamawia tryb edycji.
-  const ruch = function (ev) {
-    const p = _planXY(ev);
-    if (Math.abs(p.x - p0.x) > 8 || Math.abs(p.y - p0.y) > 8) koniec();
-  };
-  const koniec = function () {
-    clearTimeout(_planLongTimer);
-    document.removeEventListener('mousemove', ruch);
-    document.removeEventListener('mouseup', koniec);
-    document.removeEventListener('touchmove', ruch);
-    document.removeEventListener('touchend', koniec);
-  };
+    // Palec nadal lezy na kafelku: uzbrajamy przestawianie, zeby tym samym
+    // ciaglym gestem dalo sie od razu pojechac kafelkiem, bez puszczania
+    // i lapania go od nowa. renderPlanPicker() wymienil DOM, ale
+    // planDragStart i tak szuka kafelka przez elementFromPoint.
+    planDragStart(e, id);
+  }, wEdycji ? 260 : 430);
+
   document.addEventListener('mousemove', ruch);
-  document.addEventListener('mouseup', koniec);
+  document.addEventListener('mouseup', puszczenie);
   document.addEventListener('touchmove', ruch, { passive: true });
-  document.addEventListener('touchend', koniec);
+  document.addEventListener('touchend', puszczenie);
 }
+
+// Tapniecie GDZIEKOLWIEK poza kafelkiem konczy tryb edycji. Wyjatki: pasek z
+// przyciskiem GOTOWE (robi to samo po swojemu) i otwarte okno dialogowe —
+// inaczej wybor w oknie "schowaj / usun" zamykalby tryb pod nim.
+// Kafelki obsluguja sie same w planPress, wiec tu sa pominiete.
+document.addEventListener('click', function (e) {
+  if (!_planyEdycja) return;
+  const t = e.target;
+  if (t && t.closest && (t.closest('.plan-card') || t.closest('#plan-edycja-pas') || t.closest('.overlay'))) return;
+  wyjdzZEdycjiPlanow();
+});
 
 function wyjdzZEdycjiPlanow() { _planyEdycja = false; renderPlanPicker(); }
 
@@ -4136,26 +4205,53 @@ function przestawPlan(idZrodla, idCelu) {
   renderPlanPicker();
 }
 
+let _planDoUsuniecia = null;
+
+// Krzyzyk na planie daje TRZY wyjscia zamiast tak/nie. "Schowaj" i "usun" to
+// dwie rozne rzeczy o bardzo roznych skutkach i wybor miedzy nimi nalezy do
+// czlowieka — wczesniej apka decydowala za niego po tym, czy plan jest
+// wbudowany, i wbudowany znikal nawet bez pytania.
 function schowajPlan(id) {
   const p = (S.workoutPlans || []).find(function (x) { return x.id === id; });
   if (!p) return;
-  // Wlasny plan nie ma sie z czego odtworzyc, wiec krzyzyk go NAPRAWDE kasuje
-  // — i dlatego jako jedyny pyta. Wbudowany tylko znika z oczu.
-  if (!p.builtin) {
-    confirmDlg('Usun\u0105\u0107 plan "' + p.name + '" i wszystkie jego \u0107wiczenia?', function () {
-      S.workoutPlans = S.workoutPlans.filter(function (x) { return x.id !== id; });
-      S.customExercises = S.customExercises.filter(function (e) { return e.planId !== id; });
-      if (S.currentPlan === id) S.currentPlan = (S.workoutPlans[0] || {}).id || 'push';
-      save(); renderPlanPicker();
-    });
-    return;
-  }
+  _planDoUsuniecia = id;
+  document.getElementById('plan-usun-nazwa').textContent = p.name;
+  document.getElementById('plan-usun-opis').innerHTML =
+    '<b>Schowaj</b> \u2014 kafelek znika z listy, ale plan wraca z tego ekranu edycji i zostaj\u0105 wszystkie jego \u0107wiczenia.<br><br>' +
+    '<b>Usu\u0144 na zawsze</b> \u2014 plan i jego \u0107wiczenia przepadaj\u0105, tego nie da si\u0119 cofn\u0105\u0107. Historia odbytych trening\u00F3w zostaje nietkni\u0119ta.';
+  openModal('plan-usun-modal');
+}
+
+function planUsunWybor(co) {
+  const id = _planDoUsuniecia; _planDoUsuniecia = null;
+  closeModal('plan-usun-modal');
+  if (!id) return;
+  const p = (S.workoutPlans || []).find(function (x) { return x.id === id; });
+  if (!p) return;
   const widoczne = (S.workoutPlans || []).filter(function (x) { return !planUkryty(x.id); });
   if (widoczne.length <= 1) { showToast('Jeden plan musi zosta\u0107 widoczny.'); return; }
-  if (!S.hiddenPlans) S.hiddenPlans = [];
-  S.hiddenPlans.push(id);
+
+  if (co === 'schowaj') {
+    if (!S.hiddenPlans) S.hiddenPlans = [];
+    if (S.hiddenPlans.indexOf(id) < 0) S.hiddenPlans.push(id);
+    save(); renderPlanPicker();
+    showToast(p.name + ' \u2014 schowany. Wraca st\u0105d, z ekranu edycji.');
+    return;
+  }
+
+  S.workoutPlans = S.workoutPlans.filter(function (x) { return x.id !== id; });
+  S.customExercises = (S.customExercises || []).filter(function (e) { return e.planId !== id; });
+  S.hiddenPlans = (S.hiddenPlans || []).filter(function (x) { return x !== id; });
+  // Plan wbudowany odtwarza sie przy starcie z defaultState (migracja "nowe
+  // plany dla istniejacych instalacji" dopisuje kazdy brakujacy), wiec bez
+  // nagrobka wrocilby przy nastepnym otwarciu apki jakby nic sie nie stalo.
+  if (p.builtin) {
+    if (!S.usunietePlany) S.usunietePlany = [];
+    if (S.usunietePlany.indexOf(id) < 0) S.usunietePlany.push(id);
+  }
+  if (S.currentPlan === id) S.currentPlan = (S.workoutPlans[0] || {}).id || 'push';
   save(); renderPlanPicker();
-  showToast(p.name + ' \u2014 schowany. Wraca st\u0105d, z ekranu edycji.');
+  showToast(p.name + ' \u2014 usuni\u0119ty.');
 }
 
 function przywrocPlan(id) {
@@ -8135,7 +8231,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-30 15:33';
+const APP_BUILD = '2026-12-30 15:55';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
