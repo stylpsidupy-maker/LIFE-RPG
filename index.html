@@ -490,7 +490,19 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 /* ===================== WYBOR PLANU TRENINGU ===================== */
 .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .plan-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:16px 14px;min-height:112px;border-radius:var(--r);border:var(--px) solid var(--hair);background:var(--card);box-shadow:var(--sh);cursor:pointer;text-align:left;overflow:hidden;min-width:0;font-family:'Inter','Noto Emoji',sans-serif}
+.plan-card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .plan-card:active{transform:scale(.97)}
+/* Drganie to jedyny sygnal, ze kafelki sa teraz do przestawiania, a nie do
+   otwierania. Przy wylaczonych animacjach zastepuje je przerywana obwodka —
+   bez tego tryb edycji bylby nie do odroznienia od zwyklego ekranu. */
+.plan-grid.edycja .plan-card{animation:planTrzes .42s ease-in-out infinite}
+.plan-grid.ciagniecie .plan-card{animation:none}
+@keyframes planTrzes{0%,100%{transform:rotate(-.55deg)}50%{transform:rotate(.55deg)}}
+@media (prefers-reduced-motion:reduce){.plan-grid.edycja .plan-card{animation:none;outline:var(--px) dashed var(--accent2);outline-offset:-3px}}
+.plan-x{position:absolute;top:7px;right:7px;width:25px;height:25px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--accent4);color:#fff;font-size:13px;font-weight:700;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.plan-x.plus{background:var(--accent2);color:#06121A;font-size:16px}
+.plan-card.schowany{opacity:.5;border-style:dashed}
+.plan-podpowiedz{margin-top:10px;font-size:12px;line-height:1.45;color:var(--muted);text-align:center}
 .plan-card.active{border-color:var(--accent);box-shadow:var(--sh),var(--glow)}
 .plan-card-ico{font-size:26px;line-height:1;margin-bottom:6px}
 .plan-card-name{font-size:15px;font-weight:700;color:var(--text);letter-spacing:.2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -923,8 +935,8 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
     <div class="section-title">🏋 Co dziś trenujesz?</div>
     <div id="zalegle-wrap"></div>
     <div class="plan-grid" id="plan-grid"></div>
-    <button class="btn sm b3" onclick="openModal('plan-modal')" style="margin-top:12px">+ Własny plan</button>
-    <button class="btn sm b3" onclick="openPlanyWidocznosc()" style="margin-top:8px">⚙ Które plany pokazywać</button>
+    <div id="plan-edycja-pas"></div>
+    <button class="btn sm b3" id="plan-dodaj-btn" onclick="openModal('plan-modal')" style="margin-top:12px">+ Własny plan</button>
 
     <div class="section-title tap" onclick="showPage('stats');setTimeout(function(){var e=document.getElementById('stats-workout');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});},120)" style="cursor:pointer">📈 Ten tydzień <span class="bento-go">›</span></div>
     <div id="workout-week-stats"></div>
@@ -1361,15 +1373,6 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   <input id="mp-lib-szukaj" placeholder="Szukaj — np. brzuch, nogi, plecy, squat..." oninput="renderMpLib()">
   <div id="mp-lib-lista" style="max-height:52vh;overflow-y:auto;margin-top:10px"></div>
   <button class="btn b2" id="mp-lib-ok" onclick="mpDodajWybrane()" style="margin-top:14px">DODAJ</button>
-</div></div>
-
-<!-- WIDOCZNOSC PLANOW -->
-<div class="overlay" id="plany-widok-modal">
-<div class="modal">
-  <button class="modal-close" onclick="closeModal('plany-widok-modal')">&#10005;</button>
-  <div class="modal-title">KTÓRE PLANY POKAZYWAĆ</div>
-  <div class="fg-sub" style="margin-bottom:10px">Schowany plan znika z ekranu wyboru, ale nic nie traci: ćwiczenia, historia i statystyki zostają. Możesz go włączyć z powrotem tutaj.</div>
-  <div id="plany-widok-lista" style="max-height:56vh;overflow-y:auto"></div>
 </div></div>
 
 <!-- ZADANIE -->
@@ -3969,45 +3972,148 @@ function przypomnijOZaleglych() {
 // a uzytkownik chce tylko, zeby MOB nie zabieral miejsca na ekranie wyboru.
 function planUkryty(id) { return (S.hiddenPlans || []).indexOf(id) >= 0; }
 
-function openPlanyWidocznosc() { renderPlanyWidocznosc(); openModal('plany-widok-modal'); }
+// ── TRYB EDYCJI SIATKI PLANOW ──
+// Przytrzymanie kafelka wlacza tryb, w ktorym kafelki drgaja, maja krzyzyk i
+// daja sie przestawiac — ten sam idiom, co ekran glowny telefonu. Wczesniej
+// bylo to osobne okno pod osobnym przyciskiem; przycisk zajmowal miejsce na
+// stale po to, zeby obsluzyc czynnosc robiona raz na kilka miesiecy.
+let _planyEdycja = false;
+let _planLongTimer = null;
+let _planDlugieWyzwolone = false;
+let _planDrag = null;
 
-function renderPlanyWidocznosc() {
-  const el = document.getElementById('plany-widok-lista'); if (!el) return;
-  el.innerHTML = (S.workoutPlans || []).map(function (p) {
-    const widoczny = !planUkryty(p.id);
-    return '<div class="lib-row' + (widoczny ? ' on' : '') + '" onclick="przelaczWidocznoscPlanu(\'' + p.id + '\')">' +
-      '<div class="lib-znacz">' + (widoczny ? '\u2713' : '') + '</div>' +
-      '<span class="lib-ico" style="color:' + (p.color || 'var(--accent)') + '">' + exIco(p.icon || '\uD83C\uDFCB') + '</span>' +
-      '<div class="lib-nazwa">' + esc(p.name) +
-        '<span class="lib-partia">' + (widoczny ? 'na ekranie wyboru' : 'schowany') + '</span></div>' +
-    '</div>';
-  }).join('');
+function _planXY(e) { const t = e.touches && e.touches[0]; return { x: t ? t.clientX : e.clientX, y: t ? t.clientY : e.clientY }; }
+
+function planPress(e, id) {
+  if (_planyEdycja) { planDragStart(e, id); return; }
+  const p0 = _planXY(e);
+  _planDlugieWyzwolone = false;
+  clearTimeout(_planLongTimer);
+  _planLongTimer = setTimeout(function () {
+    _planDlugieWyzwolone = true;        // zeby tapniecie po przytrzymaniu nie otworzylo planu
+    _planyEdycja = true;
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+    renderPlanPicker();
+  }, 430);
+  // Palec, ktory jedzie, scrolluje liste — a nie zamawia tryb edycji.
+  const ruch = function (ev) {
+    const p = _planXY(ev);
+    if (Math.abs(p.x - p0.x) > 8 || Math.abs(p.y - p0.y) > 8) koniec();
+  };
+  const koniec = function () {
+    clearTimeout(_planLongTimer);
+    document.removeEventListener('mousemove', ruch);
+    document.removeEventListener('mouseup', koniec);
+    document.removeEventListener('touchmove', ruch);
+    document.removeEventListener('touchend', koniec);
+  };
+  document.addEventListener('mousemove', ruch);
+  document.addEventListener('mouseup', koniec);
+  document.addEventListener('touchmove', ruch, { passive: true });
+  document.addEventListener('touchend', koniec);
 }
 
-function przelaczWidocznoscPlanu(id) {
-  if (!S.hiddenPlans) S.hiddenPlans = [];
-  const i = S.hiddenPlans.indexOf(id);
-  if (i >= 0) S.hiddenPlans.splice(i, 1);
-  else {
-    // Ostatni widoczny plan nie moze zniknac — zostalby pusty ekran bez
-    // zadnego sposobu, zeby cokolwiek z powrotem wlaczyc.
-    const widoczne = (S.workoutPlans || []).filter(function (p) { return !planUkryty(p.id); });
-    if (widoczne.length <= 1) { showToast('Jeden plan musi zosta\u0107 widoczny.'); return; }
-    S.hiddenPlans.push(id);
+function wyjdzZEdycjiPlanow() { _planyEdycja = false; renderPlanPicker(); }
+
+function planTap(id) {
+  if (_planDlugieWyzwolone) { _planDlugieWyzwolone = false; return; }
+  if (_planyEdycja) return;             // w edycji kafelek nie jest wejsciem do planu
+  openPlan(id);
+}
+
+// Przestawianie: zamiast ducha i kreski wstawiania kafelki zamieniaja sie
+// miejscami od razu. W siatce 2 kolumn kreska "przed ktorym" nic nie znaczy,
+// a podmiana na zywo pokazuje dokladnie to, co bedzie po puszczeniu palca.
+function planDragStart(e, id) {
+  if (e.cancelable) e.preventDefault();
+  const p0 = _planXY(e);
+  _planDrag = { id: id, ruszony: false };
+  const ruch = function (ev) {
+    const p = _planXY(ev);
+    if (!_planDrag) return;
+    if (!_planDrag.ruszony) {
+      if (Math.abs(p.x - p0.x) < 8 && Math.abs(p.y - p0.y) < 8) return;
+      _planDrag.ruszony = true;
+      const g = document.getElementById('plan-grid'); if (g) g.classList.add('ciagniecie');
+    }
+    if (ev.cancelable) ev.preventDefault();
+    const el = document.elementFromPoint(p.x, p.y);
+    const kafel = el && el.closest ? el.closest('.plan-card[data-plan]') : null;
+    if (!kafel || kafel.classList.contains('schowany')) return;
+    const cel = kafel.getAttribute('data-plan');
+    if (!cel || cel === _planDrag.id) return;
+    przestawPlan(_planDrag.id, cel);
+  };
+  const koniec = function () {
+    document.removeEventListener('mousemove', ruch);
+    document.removeEventListener('mouseup', koniec);
+    document.removeEventListener('touchmove', ruch);
+    document.removeEventListener('touchend', koniec);
+    const g = document.getElementById('plan-grid'); if (g) g.classList.remove('ciagniecie');
+    if (_planDrag && _planDrag.ruszony) save();
+    _planDrag = null;
+  };
+  document.addEventListener('mousemove', ruch);
+  document.addEventListener('mouseup', koniec);
+  document.addEventListener('touchmove', ruch, { passive: false });
+  document.addEventListener('touchend', koniec);
+}
+
+function przestawPlan(idZrodla, idCelu) {
+  const a = S.workoutPlans.findIndex(function (p) { return p.id === idZrodla; });
+  const b = S.workoutPlans.findIndex(function (p) { return p.id === idCelu; });
+  if (a < 0 || b < 0) return;
+  const wyjety = S.workoutPlans.splice(a, 1)[0];
+  S.workoutPlans.splice(b, 0, wyjety);
+  renderPlanPicker();
+}
+
+function schowajPlan(id) {
+  const p = (S.workoutPlans || []).find(function (x) { return x.id === id; });
+  if (!p) return;
+  // Wlasny plan nie ma sie z czego odtworzyc, wiec krzyzyk go NAPRAWDE kasuje
+  // — i dlatego jako jedyny pyta. Wbudowany tylko znika z oczu.
+  if (!p.builtin) {
+    confirmDlg('Usun\u0105\u0107 plan "' + p.name + '" i wszystkie jego \u0107wiczenia?', function () {
+      S.workoutPlans = S.workoutPlans.filter(function (x) { return x.id !== id; });
+      S.customExercises = S.customExercises.filter(function (e) { return e.planId !== id; });
+      if (S.currentPlan === id) S.currentPlan = (S.workoutPlans[0] || {}).id || 'push';
+      save(); renderPlanPicker();
+    });
+    return;
   }
-  save(); renderPlanyWidocznosc(); renderPlanPicker();
+  const widoczne = (S.workoutPlans || []).filter(function (x) { return !planUkryty(x.id); });
+  if (widoczne.length <= 1) { showToast('Jeden plan musi zosta\u0107 widoczny.'); return; }
+  if (!S.hiddenPlans) S.hiddenPlans = [];
+  S.hiddenPlans.push(id);
+  save(); renderPlanPicker();
+  showToast(p.name + ' \u2014 schowany. Wraca st\u0105d, z ekranu edycji.');
+}
+
+function przywrocPlan(id) {
+  S.hiddenPlans = (S.hiddenPlans || []).filter(function (x) { return x !== id; });
+  save(); renderPlanPicker();
 }
 
 function renderPlanPicker() {
   const el = document.getElementById('plan-grid'); if (!el) return;
   const zal = document.getElementById('zalegle-wrap');
   if (zal) zal.innerHTML = bannerZaleglych(null);
+  el.classList.toggle('edycja', _planyEdycja);
+  const stop = 'event.stopPropagation()';
+  const krzyzyk = function (p) {
+    return '<span class="plan-x" onclick="' + stop + ';schowajPlan(\'' + p.id + '\')"' +
+           ' onmousedown="' + stop + '" ontouchstart="' + stop + '">\u2715</span>';
+  };
   el.innerHTML = (S.workoutPlans || []).filter(function (p) { return !planUkryty(p.id); }).map(function(p) {
     const n = planExerciseCount(p.id);
     const last = planLastDone(p.id);
     const active = S.session && S.session.plan === p.id;
     const doneToday = (S.workouts || []).some(w => w.day === new Date().toDateString() && w.type === p.id);
-    return '<button class="plan-card' + (active ? ' active' : '') + '" onclick="openPlan(\'' + p.id + '\')">' +
+    return '<button class="plan-card' + (active ? ' active' : '') + '" data-plan="' + p.id + '"' +
+      ' onclick="planTap(\'' + p.id + '\')" oncontextmenu="return false"' +
+      ' onmousedown="planPress(event,\'' + p.id + '\')" ontouchstart="planPress(event,\'' + p.id + '\')">' +
+      (_planyEdycja ? krzyzyk(p) : '') +
       '<span class="plan-card-ico" style="color:' + (p.color || 'var(--accent)') + '">' + exIco(p.icon || '🏋') + '</span>' +
       '<span class="plan-card-name">' + esc(p.name) + '</span>' +
       '<span class="plan-card-meta">' + (p.id === 'cardio' ? 'sesja' : plExercises(n)) + '</span>' +
@@ -4016,6 +4122,29 @@ function renderPlanPicker() {
               : last ? '<span class="plan-card-badge">' + last + '</span>' : '') +
     '</button>';
   }).join('');
+
+  // Schowane plany sa widoczne TYLKO w trybie edycji, jako przygaszone kafelki
+  // z plusem. Gdyby wracaly skads indziej, powstalby drugi ekran do tej samej
+  // rzeczy — czyli dokladnie to, co tu usuwamy.
+  if (_planyEdycja) {
+    el.innerHTML += (S.workoutPlans || []).filter(function (p) { return planUkryty(p.id); }).map(function (p) {
+      return '<button class="plan-card schowany" data-plan="' + p.id + '" onclick="przywrocPlan(\'' + p.id + '\')">' +
+        '<span class="plan-x plus">+</span>' +
+        '<span class="plan-card-ico" style="color:' + (p.color || 'var(--accent)') + '">' + exIco(p.icon || '🏋') + '</span>' +
+        '<span class="plan-card-name">' + esc(p.name) + '</span>' +
+        '<span class="plan-card-meta">schowany</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  const pas = document.getElementById('plan-edycja-pas');
+  if (pas) {
+    pas.innerHTML = _planyEdycja
+      ? '<button class="btn sm b2" onclick="wyjdzZEdycjiPlanow()" style="margin-top:12px">GOTOWE</button>'
+      : '<div class="plan-podpowiedz">Przytrzymaj kafelek, \u017Ceby schowa\u0107 plan albo przestawi\u0107 kolejno\u015B\u0107.</div>';
+  }
+  const dodaj = document.getElementById('plan-dodaj-btn');
+  if (dodaj) dodaj.style.display = _planyEdycja ? 'none' : '';
 }
 
 function openPlan(id) {
@@ -7913,7 +8042,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-30 14:02';
+const APP_BUILD = '2026-12-30 14:51';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
