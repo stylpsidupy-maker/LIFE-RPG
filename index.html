@@ -517,6 +517,19 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 .mp-chip .exi{width:17px;height:17px}
 .mp-chip.wzieta{opacity:.45}
 .ex-card.mp{border-color:rgba(164,91,255,.5)}
+/* Cwiczenie robione TERAZ. Ta sama rodzina co ogien na zakladce TRENING,
+   tylko duzo slabsza: karta jest duza, wiec to, co na ikonie 22px czyta
+   sie jako akcent, tutaj bylo by krzykiem. Stad sama obwodka i miekka
+   poswiata, bez gradientu i bez wedrowki.
+   Okres 2.9s — ten sam, co puls aury i przesuw gradientu na hantlu, wiec
+   wszystko w apce oddycha w jednym rytmie.
+   Nic bialego: na iOS bialawa poswiata rozlewa sie po krawedzi (ten sam
+   problem, co kiedys na dolnym panelu). */
+.ex-card.trwa{border-color:rgba(255,74,30,.5);animation:cwTrwa 2.9s ease-in-out infinite}
+@keyframes cwTrwa{
+  0%,100%{box-shadow:0 0 0 1px rgba(255,74,30,.16),0 0 12px rgba(255,54,18,.10),var(--sh)}
+  50%{box-shadow:0 0 0 1px rgba(255,74,30,.34),0 0 22px rgba(255,54,18,.22),var(--sh)}}
+@media (prefers-reduced-motion:reduce){.ex-card.trwa{animation:none;box-shadow:0 0 0 1px rgba(255,74,30,.3),0 0 16px rgba(255,54,18,.16),var(--sh)}}
 .mp-znak{display:inline-block;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700;padding:1px 6px;border-radius:4.8px;background:var(--accent5-soft);color:var(--accent5);border:var(--px) solid rgba(164,91,255,.4);margin-left:6px;vertical-align:middle}
 .zal-box{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:12px 13px;margin-bottom:10px;border-radius:var(--r-md);background:var(--accent3-soft);border:var(--px) solid rgba(255,61,154,.45)}
 .zal-txt{flex:1;min-width:150px}
@@ -4669,6 +4682,31 @@ function renderExercises() {
     return;
   }
 
+  // Cwiczenie robione TERAZ: ma odhaczona co najmniej jedna serie, nie jest
+  // jeszcze zamkniete, i to w nim padla OSTATNIA odhaczona seria. Liczone z
+  // `s.ts`, ktory i tak zapisujemy przy kazdym odhaczeniu — dzieki temu nie
+  // ma tu zadnego nowego stanu do utrzymania ani migracji, a wskazanie
+  // przezywa przeladowanie strony.
+  // Warunek "ostatnia seria", a nie samo "zaczete": po skakaniu miedzy
+  // dwoma cwiczeniami swiecilyby oba naraz i podswietlenie przestaloby
+  // cokolwiek wskazywac.
+  // Gate na sesji jest potrzebny, bo `currentSets` zyje do konca dnia:
+  // bez niego niedokonczone cwiczenie swiecilo by jeszcze dlugo po
+  // zakonczeniu treningu.
+  const _aktywneCw = (function () {
+    if (!(S.session && S.session.plan === S.currentPlan)) return null;
+    let id = null, naj = -1;
+    exercises.forEach(function (ex) {
+      const st = (S.currentSets[S.currentPlan] || {})[ex.id] || [];
+      const zrobione = st.filter(function (s) { return s.done; });
+      if (!zrobione.length) return;
+      if (st.every(function (s) { return s.done || s.skip; })) return;
+      const t = zrobione.reduce(function (m, s) { return Math.max(m, s.ts || 0); }, 0);
+      if (t > naj) { naj = t; id = ex.id; }
+    });
+    return id;
+  })();
+
   const _zal = bannerZaleglych(S.currentPlan);
   container.innerHTML = _zal + exercises.map(ex=>{
     const sets=S.currentSets[S.currentPlan][ex.id]||[];
@@ -4681,7 +4719,7 @@ function renderExercises() {
     // Dawne `ex.planId === PLAN_MP` przestalo wystarczac, bo dorzucic mozna
     // teraz dowolne cwiczenie z biblioteki, nie tylko miedzyplanowe.
     const gosc = _goscieDzis.has(ex.id);
-    return `<div class="ex-card${gosc?' mp':''}" id="exc-${ex.id}" data-exid="${ex.id}">
+    return `<div class="ex-card${gosc?' mp':''}${ex.id===_aktywneCw?' trwa':''}" id="exc-${ex.id}" data-exid="${ex.id}">
       <div class="ex-head" onclick="toggleEx('${ex.id}')">
         <div style="flex:1;min-width:0">
           <div class="ex-name" style="${allDone?'color:var(--accent)':''}">${allDone?'✓ ':''}${exIco(ex.icon)} ${esc(ex.name)}${gosc?'<span class="mp-znak">na dziś</span>':''}</div>
@@ -8099,7 +8137,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-30 15:24';
+const APP_BUILD = '2026-12-30 15:30';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
