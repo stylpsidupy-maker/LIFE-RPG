@@ -138,7 +138,13 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
    niebieska poswiata `.nav-btn.active`, wiec ikona jest ciepla takze wtedy,
    gdy TRENING jest akurat otwartą zakladka. Podpis dostaje tylko muśnięcie
    ciepla — zostawiony niebieski przy pomaranczowej ikonie gryzl sie w oczy. */
-#nav.zar #nav-workout .nav-icon{opacity:1;filter:drop-shadow(0 0 9px rgba(255,106,30,.9))}
+/* Ogniowe barwy dostaje tylko zakladka, na ktorej AKURAT NIE JESTES.
+   Podzial obowiazkow: niebieski mowi "tutaj jestes", ogien mowi "trening
+   trwa". Stojac na TRENINGU widzisz aure, ktora juz to drugie mowi, wiec
+   ikona nie musi — i moze zostac niebieska jak kazda inna otwarta zakladka.
+   Bez `:not(.active)` otwarcie TRENINGU gasilo jedyny sygnal, ze ta zakladka
+   jest otwarta, bo ogien zjadal niebieski stan aktywnosci. */
+#nav.zar #nav-workout:not(.active) .nav-icon{opacity:1;filter:drop-shadow(0 0 9px rgba(255,106,30,.9))}
 /* Kolor ikony PRZECHODZI z niebieskiego w czerwony — jeden gradient rozpiety
    po skosie przez cala ikone, a nie plaski pomarancz. Niebieski koniec to ten
    sam odcien, co zwykla aktywna zakladka, wiec rozgrzewanie sie czyta jak
@@ -148,9 +154,11 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
    czytal sie jako fioletowy przy pomaranczowej aurze — dwa rozne komunikaty
    obok siebie. Teraz zimny jest tylko korzen (do ~12%), od 36% leci ogien.
    Przejscie zostaje widoczne, ale calosc czyta sie jako plomien.
-   `stroke` z url() bije `stroke:currentColor` z .exi dzieki dwom id. */
-#nav.zar #nav-workout .exi{stroke:url(#zarPrzejscie)}
-#nav.zar #nav-workout{color:#F0A878}
+   `stroke` z url() bije `stroke:currentColor` z .exi dzieki dwom id.
+   Na aktywnej zakladce gradientu NIE ma: wtedy `.exi` wraca na
+   `currentColor`, czyli na niebieski z `.nav-btn.active`. */
+#nav.zar #nav-workout:not(.active) .exi{stroke:url(#zarPrzejscie)}
+#nav.zar #nav-workout:not(.active){color:#F0A878}
 @media (prefers-reduced-motion:reduce){#nav.zar::after{animation:none;opacity:.85}}
 
 /* ===================== ZAMKNIECIE CWICZENIA ===================== */
@@ -8086,7 +8094,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-30 15:14';
+const APP_BUILD = '2026-12-30 15:17';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
