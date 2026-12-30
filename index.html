@@ -105,6 +105,11 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 .nav-btn{flex:1;min-width:0;padding:7px 2px 6px;background:none;border:none;border-radius:20px;position:relative;z-index:1;color:var(--muted);cursor:pointer;font-family:'Inter','Noto Emoji',sans-serif;font-size:12px;font-weight:600;letter-spacing:.2px;line-height:1.3;text-align:center;transition:color .18s,background .18s;display:flex;flex-direction:column;align-items:center;gap:3px;overflow:hidden}
 .nav-btn.active{color:var(--accent)}
 .nav-icon{font-size:19px;display:block;line-height:1;color:inherit;opacity:.75;transition:opacity .18s}
+/* Ikony nawigacji sa rysowane, nie emoji: emoji na szkle wygladaly jak
+   naklejki i w polowie nie znaczyly tego, co podpis pod nimi. */
+.nav-icon .exi{width:22px;height:22px;vertical-align:middle;stroke-width:1.6}
+.plan-card-ico .exi{width:28px;height:28px;vertical-align:middle}
+.plan-head-icon .exi{width:25px;height:25px;vertical-align:middle}
 .nav-btn.active .nav-icon{opacity:1;filter:drop-shadow(0 0 9px rgba(46,107,255,.75))}
 
 /* ===================== ZAR TRENINGU ===================== */
@@ -132,6 +137,12 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 
 /* ===================== ZAMKNIECIE CWICZENIA ===================== */
 .zam-btn{display:block;width:100%;margin-top:6px;padding:10px;background:var(--accent-soft);color:var(--accent);border:none;border-radius:7.2px;font-size:11px;font-weight:700;letter-spacing:.7px;cursor:pointer;font-family:'Inter','Noto Emoji',sans-serif}
+.zam-btn.cofnij{background:var(--card2);color:var(--muted)}
+/* Seria pominieta: zostaje widoczna, ale wygaszona. Pola liczbowe sa martwe,
+   bo to zapis tego, czego NIE bylo — jedynie "✓" dalej dziala, zeby dalo sie
+   jedna serie przywrocic bez odkrecania calego zamkniecia. */
+.sets-tbl tr.pominieta{opacity:.34}
+.sets-tbl tr.pominieta td:not(:last-child){pointer-events:none}
 
 /* ===================== STRONY ===================== */
 .page{display:none;padding:16px var(--pad) calc(var(--navh) + 28px);animation:fadeIn .22s ease}
@@ -451,6 +462,9 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 /* Blok miedzyplanowych: zadnej ramki i zadnego tla. Domyslnie to jeden
    wiersz, bo w 95% wejsc w plan nic sie tu nie dorzuca, a wczesniejsza
    wersja zjadala pol ekranu miedzy ostatnim cwiczeniem a koncem treningu. */
+.lib-kosz{flex-shrink:0;margin-left:6px;padding:4px 7px;background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;line-height:1}
+.lib-kosz:active{color:var(--accent4)}
+.mp-chip b{cursor:pointer;padding:0 2px}
 .mp-blok{margin-top:6px}
 .mp-wiersz{display:flex;align-items:center;gap:9px;width:100%;padding:12px 4px;background:none;border:none;border-radius:10px;color:var(--accent5);font-family:'Inter','Noto Emoji',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left}
 .mp-nazwa{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -815,7 +829,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
 </style>
 </head>
 <body>
-<svg class="exi-sprite" aria-hidden="true"><defs><symbol id="i-bench" viewBox="0 0 24 24"><path d="M2.5 5h19"/><path d="M5.5 2.4v5.2"/><path d="M18.5 2.4v5.2"/><path d="M3.5 3.5v3"/><path d="M20.5 3.5v3"/><path d="M2.5 17h19"/><path d="M6 17v4"/><path d="M18 17v4"/><circle cx="6.5" cy="14.2" r="1.8"/><path d="M8.6 14.2h8.4"/><path d="M10.5 13.4 9.5 7.5"/><path d="M15 13.4 16 7.5"/><path d="M12 12.5v-4" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-inclbench" viewBox="0 0 24 24"><path d="M4 4.5h18"/><path d="M7 1.9v5.2"/><path d="M19 1.9v5.2"/><path d="M5 3v3"/><path d="M21 3v3"/><path d="M2.5 21h13"/><path d="M4.5 21 15 10.5"/><path d="M15 10.5v10.5"/><circle cx="15.5" cy="8.2" r="1.8"/><path d="M14 12 13 7"/><path d="M17.5 11.5 18.5 7"/></symbol><symbol id="i-flyes" viewBox="0 0 24 24"><path d="M2 8h5"/><path d="M2 5.8v4.4"/><path d="M7 5.8v4.4"/><path d="M17 8h5"/><path d="M17 5.8v4.4"/><path d="M22 5.8v4.4"/><circle cx="12" cy="5" r="1.8"/><path d="M12 7.2v9"/><path d="M9 20h6"/><path d="M6.5 9.5C8 14 10 15 12 15" stroke-dasharray="2 2.2" opacity=".65"/><path d="M17.5 9.5C16 14 14 15 12 15" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-dips" viewBox="0 0 24 24"><path d="M3.5 3.5v17"/><path d="M20.5 3.5v17"/><circle cx="12" cy="8.5" r="1.9"/><path d="M12 10.6v6.4"/><path d="M12 11.5 6 9.5"/><path d="M12 11.5 18 9.5"/><path d="M12 18.5v3" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-pullover" viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M6 19v2.5"/><path d="M18 19v2.5"/><circle cx="16.5" cy="15.5" r="1.9"/><path d="M14.6 15.5H7"/><path d="M1.9 6h5.2"/><path d="M1.9 3.8v4.4"/><path d="M7.1 3.8v4.4"/><path d="M14.5 14 8 8"/><path d="M4.5 9C5 13 8 16 12 16.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-crossover" viewBox="0 0 24 24"><path d="M2.5 3.5v3"/><path d="M21.5 3.5v3"/><circle cx="2.5" cy="7.5" r="1.4"/><circle cx="21.5" cy="7.5" r="1.4"/><path d="M2.5 8.9 13.5 15.5"/><path d="M21.5 8.9 10.5 15.5"/><circle cx="12" cy="19" r="1.8"/><path d="M12 12.5v4.7"/></symbol><symbol id="i-ohp" viewBox="0 0 24 24"><path d="M2.5 4.5h19"/><path d="M5.5 1.9v5.2"/><path d="M18.5 1.9v5.2"/><path d="M3.5 3v3"/><path d="M20.5 3v3"/><circle cx="12" cy="12.5" r="2"/><path d="M12 14.5v7"/><path d="M10 12 9.5 6"/><path d="M14 12 14.5 6"/><path d="M7 9 7 5.5" stroke-dasharray="2 2.2" opacity=".65"/><path d="M17 9 17 5.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-arnoldpress" viewBox="0 0 24 24"><path d="M9 7h6"/><path d="M9 4.8v4.4"/><path d="M15 4.8v4.4"/><circle cx="12" cy="14.5" r="2"/><path d="M12 16.5v5"/><path d="M5.5 11.5A7 7 0 0 1 18.5 11.5" stroke-dasharray="2 2.2" opacity=".7"/><path d="M18.5 11.5 17 9.4"/><path d="M18.5 11.5 20.7 10.6"/></symbol><symbol id="i-lateral" viewBox="0 0 24 24"><path d="M1.6 9.5h4.8"/><path d="M1.6 7.3v4.4"/><path d="M6.4 7.3v4.4"/><path d="M17.6 9.5h4.8"/><path d="M17.6 7.3v4.4"/><path d="M22.4 7.3v4.4"/><circle cx="12" cy="6" r="1.9"/><path d="M12 8.2v8"/><path d="M9.5 20h5"/><path d="M12 10 6 9.7"/><path d="M12 10 18 9.7"/><path d="M5 14.5 4.5 11.5" stroke-dasharray="2 2.2" opacity=".65"/><path d="M19 14.5 19.5 11.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-reardelt" viewBox="0 0 24 24"><circle cx="4" cy="7" r="1.9"/><path d="M6 8 17 12.5"/><path d="M17 12.5v8.5"/><path d="M2.6 18h4.8"/><path d="M2.6 15.8v4.4"/><path d="M7.4 15.8v4.4"/><path d="M16.6 18h4.8"/><path d="M16.6 15.8v4.4"/><path d="M21.4 15.8v4.4"/><path d="M8.5 10.5 5 15.6"/><path d="M13.5 12 19 15.6"/></symbol><symbol id="i-upright" viewBox="0 0 24 24"><path d="M4 9h16"/><path d="M7 6.4v5.2"/><path d="M17 6.4v5.2"/><path d="M5 7.5v3"/><path d="M19 7.5v3"/><circle cx="12" cy="4.5" r="1.9"/><path d="M12 11.5v10"/><path d="M12 15 12 12" stroke-dasharray="2 2.2" opacity=".65"/><path d="M12 12 10.4 14"/><path d="M12 12 13.6 14"/></symbol><symbol id="i-cgbench" viewBox="0 0 24 24"><path d="M2.5 6.5h19"/><path d="M5.5 3.9v5.2"/><path d="M18.5 3.9v5.2"/><path d="M3.5 5v3"/><path d="M20.5 5v3"/><path d="M2.5 17.5h19"/><path d="M6 17.5v4"/><path d="M18 17.5v4"/><path d="M10.2 4.6v3.8"/><path d="M13.8 4.6v3.8"/><circle cx="6.5" cy="14.5" r="1.8"/><path d="M8.6 14.5h8.4"/></symbol><symbol id="i-skullcrusher" viewBox="0 0 24 24"><path d="M6 18.5h15"/><path d="M9 18.5v3"/><path d="M19 18.5v3"/><circle cx="8.5" cy="15" r="1.9"/><path d="M10.5 15H19"/><path d="M2 8h8"/><path d="M5 5.4v5.2"/><path d="M7 5.4v5.2"/><path d="M3 6.5v3"/><path d="M9 6.5v3"/><path d="M11 13.5 8 9.5"/><path d="M13.5 12.5C12 9 9.5 7 6 6.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-pushdown" viewBox="0 0 24 24"><path d="M4 3h16"/><circle cx="12" cy="5.6" r="1.5"/><path d="M12 7.1v3.4"/><path d="M6.5 11.5h11"/><path d="M9.5 8.9v5.2"/><path d="M14.5 8.9v5.2"/><path d="M7.5 10v3"/><path d="M16.5 10v3"/><path d="M12 14.5v6"/><path d="M9.6 18.2 12 20.8"/><path d="M14.4 18.2 12 20.8"/></symbol><symbol id="i-dead" viewBox="0 0 24 24"><path d="M2.5 15.5h19"/><path d="M5.5 12.9v5.2"/><path d="M18.5 12.9v5.2"/><path d="M3.5 14v3"/><path d="M20.5 14v3"/><path d="M2.5 21h19"/><circle cx="12" cy="3.5" r="1.9"/><path d="M12 5.6v8"/><path d="M12 13.5 12 8" stroke-dasharray="2 2.2" opacity=".65"/><path d="M9.8 9.6 12 7"/><path d="M14.2 9.6 12 7"/></symbol><symbol id="i-chinup" viewBox="0 0 24 24"><path d="M2.5 4h19"/><path d="M8.5 4v3"/><path d="M15.5 4v3"/><circle cx="12" cy="10" r="2"/><path d="M12 12v6"/><path d="M12 18l-2.5 3.5"/><path d="M12 18l2.5 3.5"/><path d="M19 14 19 8" stroke-dasharray="2 2.2" opacity=".65"/><path d="M17 10 19 7.5"/><path d="M21 10 19 7.5"/></symbol><symbol id="i-bbrow" viewBox="0 0 24 24"><circle cx="4.5" cy="6" r="2"/><path d="M6.5 7 18 12"/><path d="M18 12v9"/><path d="M6 18.5h11"/><path d="M9 15.9v5.2"/><path d="M14 15.9v5.2"/><path d="M7 17v3"/><path d="M16 17v3"/><path d="M11.5 9.5v6.5"/><path d="M11.5 12.5 9.9 14.6"/><path d="M11.5 12.5 13.1 14.6"/></symbol><symbol id="i-tbar" viewBox="0 0 24 24"><path d="M2.5 20.5 20 8"/><circle cx="3" cy="20.5" r="1.6"/><path d="M17 4.5 21.5 11"/><path d="M18.8 3.3 23 9.4"/><path d="M12 15.5 13.5 12"/><path d="M13.5 12 11 10"/><path d="M9 12 12.5 8.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-onearmrow" viewBox="0 0 24 24"><path d="M2.5 15h13"/><path d="M5 15v5"/><path d="M13 15v5"/><circle cx="6" cy="11.5" r="1.7"/><path d="M7.8 12 15 8.5"/><path d="M6.5 13 6.5 15"/><path d="M15.5 9 18.5 12.5"/><path d="M16.7 15.5h4.6"/><path d="M16.7 13.3v4.4"/><path d="M21.3 13.3v4.4"/><path d="M19 13 19 10" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-cablerow" viewBox="0 0 24 24"><path d="M21.5 3.5v14"/><circle cx="21.5" cy="8" r="1.4"/><path d="M20.2 8.6 12 11.5"/><circle cx="6.5" cy="7.5" r="1.9"/><path d="M6.5 9.5v4"/><path d="M6.5 13.5h5"/><path d="M11.5 13.5v4"/><path d="M8 10.5 12 11.5"/><path d="M15.5 14.5 11.5 14.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-shrug" viewBox="0 0 24 24"><path d="M2.5 16h19"/><path d="M5.5 13.4v5.2"/><path d="M18.5 13.4v5.2"/><path d="M3.5 14.5v3"/><path d="M20.5 14.5v3"/><circle cx="12" cy="7" r="2"/><path d="M8 11h8"/><path d="M8.5 11.5v3"/><path d="M15.5 11.5v3"/><path d="M6 10.5 6 6"/><path d="M4.4 7.8 6 5.8"/><path d="M7.6 7.8 6 5.8"/><path d="M18 10.5 18 6"/><path d="M16.4 7.8 18 5.8"/><path d="M19.6 7.8 18 5.8"/></symbol><symbol id="i-curls" viewBox="0 0 24 24"><path d="M4 15h16"/><path d="M7 12.4v5.2"/><path d="M17 12.4v5.2"/><path d="M5 13.5v3"/><path d="M19 13.5v3"/><circle cx="12" cy="4" r="1.9"/><path d="M12 6v9"/><path d="M9 8.5 9 14"/><path d="M15 8.5 15 14"/><path d="M6.5 13.5C6.5 9.5 8.5 7.5 11 7.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-inclcurl" viewBox="0 0 24 24"><path d="M3 21h12"/><path d="M5 21 15.5 9.5"/><path d="M15.5 9.5v11.5"/><circle cx="16" cy="7" r="1.8"/><path d="M14.5 10.5 12.5 16"/><path d="M9.2 19h4.6"/><path d="M9.2 16.8v4.4"/><path d="M13.8 16.8v4.4"/><path d="M14.5 17.5C12 15 11 13.5 11.5 11.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-conccurl" viewBox="0 0 24 24"><path d="M2.5 21h19"/><path d="M3.5 11.5 10.5 18.5"/><circle cx="6" cy="5.5" r="1.9"/><path d="M7 7.5 11 12"/><path d="M11 12 13.5 17"/><path d="M11.6 19h4.8"/><path d="M11.6 16.8v4.4"/><path d="M16.4 16.8v4.4"/><path d="M17 17.5C16.5 14 15 12.5 12.5 12" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-preacher" viewBox="0 0 24 24"><path d="M3 21h11"/><path d="M5 21 16 10"/><path d="M8 16h7"/><circle cx="17.5" cy="8" r="1.9"/><path d="M15 12 11.5 15.5"/><path d="M4 19.5h10"/><path d="M7 16.9v5.2"/><path d="M11 16.9v5.2"/><path d="M5 18v3"/><path d="M13 18v3"/><path d="M8.5 17.5 8 19.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-hammer" viewBox="0 0 24 24"><path d="M15.5 4.5h5"/><path d="M18 4.5v3.5"/><path d="M15.5 8h5"/><path d="M18 8v6"/><path d="M15.5 14h5"/><path d="M18 14v3.5"/><path d="M15.5 17.5h5"/><circle cx="6.5" cy="5.5" r="2"/><path d="M6.5 7.5v9"/><path d="M6.5 10 18 10.8"/><path d="M11.5 17C14 16.5 16 15 17 12.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-squat" viewBox="0 0 24 24"><path d="M2.5 6h19"/><path d="M5.5 3.4v5.2"/><path d="M18.5 3.4v5.2"/><path d="M3.5 4.5v3"/><path d="M20.5 4.5v3"/><circle cx="12" cy="10" r="1.9"/><path d="M12 12v3.5"/><path d="M12 15.5 8.5 18.5 8.5 21.5"/><path d="M12 15.5 15.5 18.5 15.5 21.5"/><path d="M9 8h6"/></symbol><symbol id="i-frontsquat" viewBox="0 0 24 24"><path d="M2 11h13"/><path d="M5 8.4v5.2"/><path d="M12 8.4v5.2"/><path d="M3 9.5v3"/><path d="M14 9.5v3"/><circle cx="13" cy="5" r="1.9"/><path d="M13 7v2.5"/><path d="M13 12.5v3"/><path d="M13 15.5 9.5 18.5 9.5 21.5"/><path d="M13 15.5 16.5 18.5 16.5 21.5"/></symbol><symbol id="i-legpress" viewBox="0 0 24 24"><path d="M2 21h8"/><path d="M2 21V14"/><circle cx="4.5" cy="11.5" r="1.9"/><path d="M6 13 11 16"/><path d="M11 16 15 12.5"/><path d="M13 8.5 21 14.5"/><path d="M14.6 6.4 22.5 12.4"/><path d="M16.5 18.5 20.5 15.5"/><path d="M18.8 18.9 21 15.4"/><path d="M17.7 15.9 21 15.4"/></symbol><symbol id="i-legext" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.9"/><path d="M5 8v6"/><path d="M5 14h6.5"/><path d="M11.5 14v5.5"/><path d="M13 19C17 18.5 20 16 21 12.5" stroke-dasharray="2 2.2" opacity=".65"/><path d="M11.5 14 20 11.5"/><path d="M18.6 9.6 21 11.5"/><path d="M18.8 13.6 21 11.5"/></symbol><symbol id="i-legcurl" viewBox="0 0 24 24"><path d="M2 18h12"/><path d="M4.5 18v3"/><circle cx="4" cy="15" r="1.8"/><path d="M6 15h8"/><path d="M14 15.5 20 16.5"/><path d="M20 16.5 21 9"/><path d="M16 20.5C19.5 20 22 17.5 22 13" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-rdl" viewBox="0 0 24 24"><circle cx="4" cy="5.5" r="2"/><path d="M6 6.5 16 10.5"/><path d="M16 10.5 16.5 21"/><path d="M5 17h11"/><path d="M8 14.4v5.2"/><path d="M13 14.4v5.2"/><path d="M6 15.5v3"/><path d="M15 15.5v3"/><path d="M10 8.5v6.5"/><path d="M19.5 13C20.5 10 20 7.5 18 6" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-lunge" viewBox="0 0 24 24"><circle cx="11" cy="4.5" r="1.9"/><path d="M11 6.5v6"/><path d="M11 12.5 5.5 16.5 5.5 21"/><path d="M11 12.5 17 15 17 21"/><path d="M8 8.5 6 12"/><path d="M14 8.5 16 12"/></symbol><symbol id="i-calfstand" viewBox="0 0 24 24"><path d="M2.5 18h9"/><path d="M11.5 18v3.5"/><path d="M11.5 21.5H21"/><path d="M12 3.5v9"/><path d="M12 12.5 9 15.5"/><path d="M9 15.5 9 17.5"/><path d="M6.5 17.5h5"/><path d="M17 14.5 17 9"/><path d="M15 11 17 8.6"/><path d="M19 11 17 8.6"/></symbol><symbol id="i-calfseat" viewBox="0 0 24 24"><path d="M2.5 8.5h9"/><path d="M11.5 8.5v10"/><path d="M11.5 18.5H4"/><path d="M3.5 5.5h7.5"/><path d="M6.5 2.9v5.2"/><path d="M8 2.9v5.2"/><path d="M4.5 4v3"/><path d="M10 4v3"/><path d="M11.5 12h5"/><path d="M16.5 12v6.5"/><path d="M14 18.5h5"/><path d="M21 15.5 21 10.5"/><path d="M19.4 12 21 10"/><path d="M22.6 12 21 10"/></symbol><symbol id="i-romanchair" viewBox="0 0 24 24"><path d="M3.5 21h8"/><path d="M7 21v-6"/><path d="M4 15h8"/><path d="M12 15 19 9.5"/><circle cx="20.5" cy="8" r="1.8"/><path d="M12 15 12 18.5"/><path d="M9.5 18.5h5"/><path d="M14 20C18 19 20.5 16 21 12.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-legraise" viewBox="0 0 24 24"><path d="M3.5 3h17"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="12" cy="8.5" r="1.9"/><path d="M12 10.5v5"/><path d="M12 15.5 19 15.5"/><path d="M12 21C16 21 19 19 20 16.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-crunch" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="6.5" cy="12.5" r="1.8"/><path d="M8.2 13.5 12.5 16.5"/><path d="M12.5 16.5 17 13 17 20.5"/><path d="M12.5 16.5 21 20.5"/><path d="M5.5 16C6.5 13.5 8 12 10 11" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-bicycle" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="5" cy="12.5" r="1.8"/><path d="M6.8 13.2 11 15.5"/><path d="M11 15.5 15.5 12 18 15"/><path d="M11 15.5 16 20.5"/><path d="M7 11 13.5 13"/></symbol><symbol id="i-plank" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="4.5" cy="10.5" r="1.8"/><path d="M6.4 11.5 19 15.5"/><path d="M6.5 12.5 6 17.5"/><path d="M4 17.5h4.5"/><path d="M19 15.5 20 20.5"/><path d="M8 14.5 18 18" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-hip" viewBox="0 0 24 24"><path d="M2.5 21h19"/><circle cx="9" cy="5.5" r="1.9"/><path d="M9 7.5v6"/><path d="M9 13.5 4 17 4 21"/><path d="M9 13.5 15.5 15.5 15.5 21"/><path d="M9 9.5 12.5 12"/></symbol><symbol id="i-thor" viewBox="0 0 24 24"><circle cx="9" cy="4.5" r="1.6"/><circle cx="9" cy="9" r="1"/><circle cx="9" cy="12.5" r="1"/><circle cx="9" cy="16" r="1"/><circle cx="9" cy="19.5" r="1"/><path d="M12 7.5A7 7 0 0 1 12 16.5" stroke-dasharray="2 2.2" opacity=".7"/><path d="M12 16.5 14.2 15.6"/><path d="M12 16.5 12.6 14.2"/></symbol><symbol id="i-pig" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="6" cy="9" r="1.9"/><path d="M7.6 10.2 12 13.5"/><path d="M12 13.5 5 17 5 20.5"/><path d="M12 13.5 21 20"/><path d="M8 12.5 4.5 15"/></symbol><symbol id="i-sho" viewBox="0 0 24 24"><circle cx="12" cy="17" r="2"/><path d="M12 19v2.5"/><path d="M12 12h-3.5"/><path d="M12 12h3.5"/><path d="M3 4.5h18"/><path d="M6 1.9v5.2"/><path d="M18 1.9v5.2"/><path d="M4 3v3"/><path d="M20 3v3"/><path d="M4 12C4 6.5 8 3 12 3 16 3 20 6.5 20 12" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-q-pap" viewBox="0 0 24 24"><path d="M3 15h12"/><path d="M3 12.6v4.8"/><path d="M12 12.6v4.8"/><path d="M15 15h4.5"/><path d="M17.5 12.6v4.8"/><path d="M8.5 9.5c1.5-1 1.5-2.5 0-3.5" stroke-dasharray="2 1.6" opacity=".6"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-alk" viewBox="0 0 24 24"><path d="M7 4h10"/><path d="M7 4c0 4 2.4 6 5 6s5-2 5-6"/><path d="M12 10v7"/><path d="M8.5 17h7"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-piwo" viewBox="0 0 24 24"><path d="M5 6h10v13H5z"/><path d="M15 9h3.5v6H15"/><path d="M8 9v7"/><path d="M11.5 9v7"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-cukier" viewBox="0 0 24 24"><path d="M6 10h12v9H6z"/><path d="M6 10 9 6h12l-3 4"/><path d="M18 10v9l3-4V6"/><path d="M9.5 13.5h1.5"/><path d="M13 15.5h1.5"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-tel" viewBox="0 0 24 24"><path d="M7 2.5h10v19H7z"/><path d="M10.5 4.5h3"/><path d="M10 19.5h4"/><path d="M12 8v6" stroke-dasharray="2 1.8" opacity=".7"/><path d="M10 12l2 2 2-2"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-fast" viewBox="0 0 24 24"><path d="M4 8.5c0-3 3.6-5 8-5s8 2 8 5"/><path d="M3.5 11.5h17"/><path d="M4.5 14.5h15"/><path d="M4 17.5c0 2 3.6 3 8 3s8-1 8-3"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-energ" viewBox="0 0 24 24"><path d="M7.5 4h9v16h-9z"/><path d="M7.5 7.5h9"/><path d="M7.5 16.5h9"/><path d="M12 9.5l-1.6 3h3.2l-1.6 3"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-kawa" viewBox="0 0 24 24"><path d="M4.5 8h12v7a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/><path d="M16.5 10h3a2.5 2.5 0 0 1 0 5h-3"/><path d="M8 5.5c1-1 1-2 0-3" stroke-dasharray="2 1.5" opacity=".6"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-porn" viewBox="0 0 24 24"><path d="M2.5 5h19v12h-19z"/><path d="M9 20h6"/><path d="M12 17v3"/><path d="M7.5 11c1.6-2.2 7.4-2.2 9 0-1.6 2.2-7.4 2.2-9 0"/><circle cx="12" cy="11" r="1.4"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-hazard" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><circle cx="8.5" cy="8.5" r="1.1"/><circle cx="15.5" cy="15.5" r="1.1"/><circle cx="12" cy="12" r="1.1"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-paznokcie" viewBox="0 0 24 24"><path d="M8 20v-6"/><path d="M8 14V7.5a1.4 1.4 0 0 1 2.8 0V13"/><path d="M10.8 12V6a1.4 1.4 0 0 1 2.8 0v6"/><path d="M13.6 12.5V7.5a1.4 1.4 0 0 1 2.8 0V15a5 5 0 0 1-5 5H8"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-prokra" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8"/><path d="M12 7.5v5l3.5 2"/><path d="M12 2.5v2"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-noc" viewBox="0 0 24 24"><path d="M2.5 17h19"/><path d="M2.5 13.5h13a3.5 3.5 0 0 1 3.5 3.5"/><path d="M2.5 10v10"/><path d="M21.5 17v3"/><circle cx="6.5" cy="11" r="1.8"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-zakupy" viewBox="0 0 24 24"><path d="M2.5 4.5h3l2.5 11h10"/><path d="M6.5 8h14l-1.7 6H8"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-social" viewBox="0 0 24 24"><path d="M3 5.5h18v11H12l-5 4v-4H3z"/><path d="M12 13.5c-2.2-1.6-3.2-2.6-3.2-3.9a1.9 1.9 0 0 1 3.2-1.3 1.9 1.9 0 0 1 3.2 1.3c0 1.3-1 2.3-3.2 3.9"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-narzek" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M9.5 10.5c1.5 1.4 3.5 1.4 5 0"/><circle cx="10.2" cy="7" r=".9"/><circle cx="13.8" cy="7" r=".9"/><path d="M18 14c1.6 1.2 2.6 2.6 3 4.4" stroke-dasharray="2 1.6" opacity=".6"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-a-kolba" viewBox="0 0 24 24"><path d="M9 2.5h6"/><path d="M10 2.5v6.2L4.9 18.4a2 2 0 0 0 1.7 3h10.8a2 2 0 0 0 1.7-3L14 8.7V2.5"/><path d="M7.4 15h9.2"/><circle cx="10.6" cy="18" r=".9"/><circle cx="13.6" cy="19.2" r=".7"/></symbol><symbol id="i-a-fiolka" viewBox="0 0 24 24"><path d="M8.4 2.5h7.2v3H8.4z"/><path d="M9.5 5.5v13a2.5 2.5 0 0 0 5 0v-13"/><path d="M9.5 13.5h5"/><circle cx="11.4" cy="17" r=".8"/><circle cx="13.4" cy="19" r=".6"/></symbol><symbol id="i-a-retorta" viewBox="0 0 24 24"><circle cx="8.5" cy="15" r="5.6"/><path d="M12.1 10.7c2.9-2.5 6-4.1 9.4-4.8"/><path d="M13.9 13.7c2.5-2.1 5.2-3.6 8.1-4.5"/><path d="M21.5 5.9 22 9.2"/></symbol><symbol id="i-a-waga" viewBox="0 0 24 24"><path d="M12 4.5v16"/><path d="M8 20.5h8"/><circle cx="12" cy="3" r="1.2"/><path d="M3.5 7.5h17"/><path d="M4 7.5 1.6 13h4.8z"/><path d="M20 7.5 17.6 13h4.8z"/></symbol><symbol id="i-a-kociol" viewBox="0 0 24 24"><path d="M3.2 10.5h17.6"/><path d="M4.6 10.5c0 4.6 3.3 8 7.4 8s7.4-3.4 7.4-8"/><path d="M7.6 17.6 6 21.5"/><path d="M16.4 17.6 18 21.5"/><path d="M9.8 7.5c0-1.6 1.6-1.6 1.6-3.2" stroke-dasharray="2 1.6" opacity=".6"/><path d="M13.6 7.5c0-1.6 1.6-1.6 1.6-3.2" stroke-dasharray="2 1.6" opacity=".6"/></symbol><symbol id="i-a-mozdzierz" viewBox="0 0 24 24"><path d="M3.4 11h17.2"/><path d="M5 11c0 4 3.1 7 7 7s7-3 7-7"/><path d="M12 18v2.5"/><path d="M8.5 20.5h7"/><path d="M17.6 3.4 11.4 12"/><circle cx="18.6" cy="2.6" r="1.5"/></symbol><symbol id="i-a-krysztal" viewBox="0 0 24 24"><path d="M12 2.5 4.5 9.5 12 21.5 19.5 9.5z"/><path d="M4.5 9.5h15"/><path d="M9 9.5 12 21.5 15 9.5"/><path d="M12 2.5 9 9.5"/><path d="M12 2.5 15 9.5"/></symbol><symbol id="i-a-probowki" viewBox="0 0 24 24"><path d="M4.3 3h7"/><path d="M5.4 3v14a2.6 2.6 0 0 0 5.2 0V3"/><path d="M5.4 12h5.2"/><path d="M12.7 3h7"/><path d="M13.8 3v14a2.6 2.6 0 0 0 5.2 0V3"/><path d="M13.8 14.5h5.2"/></symbol><symbol id="i-a-ziola" viewBox="0 0 24 24"><path d="M12 21.5V6.5"/><path d="M12 13.5c-4.2 0-5.9-2.1-5.9-5.3 3.2 0 5.9 1.6 5.9 5.3"/><path d="M12 13.5c4.2 0 5.9-2.1 5.9-5.3-3.2 0-5.9 1.6-5.9 5.3"/><path d="M12 6.5c0-1.9 1-3.2 2.6-4-.2 2.3-1 3.5-2.6 4"/></symbol><symbol id="i-a-grzyb" viewBox="0 0 24 24"><path d="M3.4 11c0-4.3 3.9-7 8.6-7s8.6 2.7 8.6 7z"/><path d="M3.4 11h17.2"/><path d="M9.4 11v7a2.6 2.6 0 0 0 5.2 0v-7"/><circle cx="8.4" cy="8" r="1.1"/><circle cx="14.2" cy="6.9" r="1.4"/></symbol><symbol id="i-a-ksiega" viewBox="0 0 24 24"><path d="M4 4.5A2 2 0 0 1 6 2.5h13.5v16H6a2 2 0 0 0-2 2z"/><path d="M4 20.5A2 2 0 0 1 6 18.5"/><path d="M19.5 18.5v3H6"/><path d="M12.2 5.9 14.9 14.2 7.8 9.1h8.8L9.5 14.2z"/></symbol><symbol id="i-a-klepsydra" viewBox="0 0 24 24"><path d="M5.6 2.5h12.8"/><path d="M5.6 21.5h12.8"/><path d="M7.4 2.5v4L12 12l-4.6 5.5v4"/><path d="M16.6 2.5v4L12 12l4.6 5.5v4"/><path d="M9.4 19.5h5.2"/><path d="M12 11v3.5" stroke-dasharray="1.6 1.6" opacity=".7"/></symbol><symbol id="i-a-swieca" viewBox="0 0 24 24"><path d="M12 2.2c1.9 2.1 2.8 3.5 2.8 4.8a2.8 2.8 0 0 1-5.6 0c0-1.3.9-2.7 2.8-4.8z"/><path d="M12 11.2V9.8"/><path d="M8.4 11.2h7.2v9H8.4z"/><path d="M6.8 20.2h10.4"/><path d="M10.2 13.6v3.2" opacity=".55"/></symbol><symbol id="i-a-siarka" viewBox="0 0 24 24"><path d="M12 2.5 6.2 11.5h11.6z"/><path d="M12 11.5v9.5"/><path d="M8.4 16.4h7.2"/></symbol><symbol id="i-a-rtec" viewBox="0 0 24 24"><path d="M8 2.5a4 4 0 0 0 8 0"/><circle cx="12" cy="10.6" r="4"/><path d="M12 14.6v6.6"/><path d="M8.9 18.2h6.2"/></symbol><symbol id="i-a-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/></symbol><symbol id="i-a-kamien" viewBox="0 0 24 24"><path d="M2.8 2.8h18.4v18.4H2.8z"/><circle cx="12" cy="12" r="7"/><path d="M12 6.6 17 15.2H7z"/><circle cx="12" cy="13.2" r="2.5"/></symbol><symbol id="i-a-eliksir" viewBox="0 0 24 24"><path d="M9.6 2.5h4.8v3.4l3 3.4a5 5 0 0 1 1.2 3.3v5.9a2.5 2.5 0 0 1-2.5 2.5H7.9a2.5 2.5 0 0 1-2.5-2.5v-5.9a5 5 0 0 1 1.2-3.3l3-3.4z"/><path d="M5.6 13.8h12.8"/><circle cx="9.7" cy="16.6" r=".9"/><circle cx="14.3" cy="19.2" r=".6"/></symbol></defs></svg>
+<svg class="exi-sprite" aria-hidden="true"><defs><symbol id="i-bench" viewBox="0 0 24 24"><path d="M2.5 5h19"/><path d="M5.5 2.4v5.2"/><path d="M18.5 2.4v5.2"/><path d="M3.5 3.5v3"/><path d="M20.5 3.5v3"/><path d="M2.5 17h19"/><path d="M6 17v4"/><path d="M18 17v4"/><circle cx="6.5" cy="14.2" r="1.8"/><path d="M8.6 14.2h8.4"/><path d="M10.5 13.4 9.5 7.5"/><path d="M15 13.4 16 7.5"/><path d="M12 12.5v-4" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-inclbench" viewBox="0 0 24 24"><path d="M4 4.5h18"/><path d="M7 1.9v5.2"/><path d="M19 1.9v5.2"/><path d="M5 3v3"/><path d="M21 3v3"/><path d="M2.5 21h13"/><path d="M4.5 21 15 10.5"/><path d="M15 10.5v10.5"/><circle cx="15.5" cy="8.2" r="1.8"/><path d="M14 12 13 7"/><path d="M17.5 11.5 18.5 7"/></symbol><symbol id="i-flyes" viewBox="0 0 24 24"><path d="M2 8h5"/><path d="M2 5.8v4.4"/><path d="M7 5.8v4.4"/><path d="M17 8h5"/><path d="M17 5.8v4.4"/><path d="M22 5.8v4.4"/><circle cx="12" cy="5" r="1.8"/><path d="M12 7.2v9"/><path d="M9 20h6"/><path d="M6.5 9.5C8 14 10 15 12 15" stroke-dasharray="2 2.2" opacity=".65"/><path d="M17.5 9.5C16 14 14 15 12 15" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-dips" viewBox="0 0 24 24"><path d="M3.5 3.5v17"/><path d="M20.5 3.5v17"/><circle cx="12" cy="8.5" r="1.9"/><path d="M12 10.6v6.4"/><path d="M12 11.5 6 9.5"/><path d="M12 11.5 18 9.5"/><path d="M12 18.5v3" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-pullover" viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M6 19v2.5"/><path d="M18 19v2.5"/><circle cx="16.5" cy="15.5" r="1.9"/><path d="M14.6 15.5H7"/><path d="M1.9 6h5.2"/><path d="M1.9 3.8v4.4"/><path d="M7.1 3.8v4.4"/><path d="M14.5 14 8 8"/><path d="M4.5 9C5 13 8 16 12 16.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-crossover" viewBox="0 0 24 24"><path d="M2.5 3.5v3"/><path d="M21.5 3.5v3"/><circle cx="2.5" cy="7.5" r="1.4"/><circle cx="21.5" cy="7.5" r="1.4"/><path d="M2.5 8.9 13.5 15.5"/><path d="M21.5 8.9 10.5 15.5"/><circle cx="12" cy="19" r="1.8"/><path d="M12 12.5v4.7"/></symbol><symbol id="i-ohp" viewBox="0 0 24 24"><path d="M2.5 4.5h19"/><path d="M5.5 1.9v5.2"/><path d="M18.5 1.9v5.2"/><path d="M3.5 3v3"/><path d="M20.5 3v3"/><circle cx="12" cy="12.5" r="2"/><path d="M12 14.5v7"/><path d="M10 12 9.5 6"/><path d="M14 12 14.5 6"/><path d="M7 9 7 5.5" stroke-dasharray="2 2.2" opacity=".65"/><path d="M17 9 17 5.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-arnoldpress" viewBox="0 0 24 24"><path d="M9 7h6"/><path d="M9 4.8v4.4"/><path d="M15 4.8v4.4"/><circle cx="12" cy="14.5" r="2"/><path d="M12 16.5v5"/><path d="M5.5 11.5A7 7 0 0 1 18.5 11.5" stroke-dasharray="2 2.2" opacity=".7"/><path d="M18.5 11.5 17 9.4"/><path d="M18.5 11.5 20.7 10.6"/></symbol><symbol id="i-lateral" viewBox="0 0 24 24"><path d="M1.6 9.5h4.8"/><path d="M1.6 7.3v4.4"/><path d="M6.4 7.3v4.4"/><path d="M17.6 9.5h4.8"/><path d="M17.6 7.3v4.4"/><path d="M22.4 7.3v4.4"/><circle cx="12" cy="6" r="1.9"/><path d="M12 8.2v8"/><path d="M9.5 20h5"/><path d="M12 10 6 9.7"/><path d="M12 10 18 9.7"/><path d="M5 14.5 4.5 11.5" stroke-dasharray="2 2.2" opacity=".65"/><path d="M19 14.5 19.5 11.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-reardelt" viewBox="0 0 24 24"><circle cx="4" cy="7" r="1.9"/><path d="M6 8 17 12.5"/><path d="M17 12.5v8.5"/><path d="M2.6 18h4.8"/><path d="M2.6 15.8v4.4"/><path d="M7.4 15.8v4.4"/><path d="M16.6 18h4.8"/><path d="M16.6 15.8v4.4"/><path d="M21.4 15.8v4.4"/><path d="M8.5 10.5 5 15.6"/><path d="M13.5 12 19 15.6"/></symbol><symbol id="i-upright" viewBox="0 0 24 24"><path d="M4 9h16"/><path d="M7 6.4v5.2"/><path d="M17 6.4v5.2"/><path d="M5 7.5v3"/><path d="M19 7.5v3"/><circle cx="12" cy="4.5" r="1.9"/><path d="M12 11.5v10"/><path d="M12 15 12 12" stroke-dasharray="2 2.2" opacity=".65"/><path d="M12 12 10.4 14"/><path d="M12 12 13.6 14"/></symbol><symbol id="i-cgbench" viewBox="0 0 24 24"><path d="M2.5 6.5h19"/><path d="M5.5 3.9v5.2"/><path d="M18.5 3.9v5.2"/><path d="M3.5 5v3"/><path d="M20.5 5v3"/><path d="M2.5 17.5h19"/><path d="M6 17.5v4"/><path d="M18 17.5v4"/><path d="M10.2 4.6v3.8"/><path d="M13.8 4.6v3.8"/><circle cx="6.5" cy="14.5" r="1.8"/><path d="M8.6 14.5h8.4"/></symbol><symbol id="i-skullcrusher" viewBox="0 0 24 24"><path d="M6 18.5h15"/><path d="M9 18.5v3"/><path d="M19 18.5v3"/><circle cx="8.5" cy="15" r="1.9"/><path d="M10.5 15H19"/><path d="M2 8h8"/><path d="M5 5.4v5.2"/><path d="M7 5.4v5.2"/><path d="M3 6.5v3"/><path d="M9 6.5v3"/><path d="M11 13.5 8 9.5"/><path d="M13.5 12.5C12 9 9.5 7 6 6.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-pushdown" viewBox="0 0 24 24"><path d="M4 3h16"/><circle cx="12" cy="5.6" r="1.5"/><path d="M12 7.1v3.4"/><path d="M6.5 11.5h11"/><path d="M9.5 8.9v5.2"/><path d="M14.5 8.9v5.2"/><path d="M7.5 10v3"/><path d="M16.5 10v3"/><path d="M12 14.5v6"/><path d="M9.6 18.2 12 20.8"/><path d="M14.4 18.2 12 20.8"/></symbol><symbol id="i-dead" viewBox="0 0 24 24"><path d="M2.5 15.5h19"/><path d="M5.5 12.9v5.2"/><path d="M18.5 12.9v5.2"/><path d="M3.5 14v3"/><path d="M20.5 14v3"/><path d="M2.5 21h19"/><circle cx="12" cy="3.5" r="1.9"/><path d="M12 5.6v8"/><path d="M12 13.5 12 8" stroke-dasharray="2 2.2" opacity=".65"/><path d="M9.8 9.6 12 7"/><path d="M14.2 9.6 12 7"/></symbol><symbol id="i-chinup" viewBox="0 0 24 24"><path d="M2.5 4h19"/><path d="M8.5 4v3"/><path d="M15.5 4v3"/><circle cx="12" cy="10" r="2"/><path d="M12 12v6"/><path d="M12 18l-2.5 3.5"/><path d="M12 18l2.5 3.5"/><path d="M19 14 19 8" stroke-dasharray="2 2.2" opacity=".65"/><path d="M17 10 19 7.5"/><path d="M21 10 19 7.5"/></symbol><symbol id="i-bbrow" viewBox="0 0 24 24"><circle cx="4.5" cy="6" r="2"/><path d="M6.5 7 18 12"/><path d="M18 12v9"/><path d="M6 18.5h11"/><path d="M9 15.9v5.2"/><path d="M14 15.9v5.2"/><path d="M7 17v3"/><path d="M16 17v3"/><path d="M11.5 9.5v6.5"/><path d="M11.5 12.5 9.9 14.6"/><path d="M11.5 12.5 13.1 14.6"/></symbol><symbol id="i-tbar" viewBox="0 0 24 24"><path d="M2.5 20.5 20 8"/><circle cx="3" cy="20.5" r="1.6"/><path d="M17 4.5 21.5 11"/><path d="M18.8 3.3 23 9.4"/><path d="M12 15.5 13.5 12"/><path d="M13.5 12 11 10"/><path d="M9 12 12.5 8.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-onearmrow" viewBox="0 0 24 24"><path d="M2.5 15h13"/><path d="M5 15v5"/><path d="M13 15v5"/><circle cx="6" cy="11.5" r="1.7"/><path d="M7.8 12 15 8.5"/><path d="M6.5 13 6.5 15"/><path d="M15.5 9 18.5 12.5"/><path d="M16.7 15.5h4.6"/><path d="M16.7 13.3v4.4"/><path d="M21.3 13.3v4.4"/><path d="M19 13 19 10" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-cablerow" viewBox="0 0 24 24"><path d="M21.5 3.5v14"/><circle cx="21.5" cy="8" r="1.4"/><path d="M20.2 8.6 12 11.5"/><circle cx="6.5" cy="7.5" r="1.9"/><path d="M6.5 9.5v4"/><path d="M6.5 13.5h5"/><path d="M11.5 13.5v4"/><path d="M8 10.5 12 11.5"/><path d="M15.5 14.5 11.5 14.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-shrug" viewBox="0 0 24 24"><path d="M2.5 16h19"/><path d="M5.5 13.4v5.2"/><path d="M18.5 13.4v5.2"/><path d="M3.5 14.5v3"/><path d="M20.5 14.5v3"/><circle cx="12" cy="7" r="2"/><path d="M8 11h8"/><path d="M8.5 11.5v3"/><path d="M15.5 11.5v3"/><path d="M6 10.5 6 6"/><path d="M4.4 7.8 6 5.8"/><path d="M7.6 7.8 6 5.8"/><path d="M18 10.5 18 6"/><path d="M16.4 7.8 18 5.8"/><path d="M19.6 7.8 18 5.8"/></symbol><symbol id="i-curls" viewBox="0 0 24 24"><path d="M4 15h16"/><path d="M7 12.4v5.2"/><path d="M17 12.4v5.2"/><path d="M5 13.5v3"/><path d="M19 13.5v3"/><circle cx="12" cy="4" r="1.9"/><path d="M12 6v9"/><path d="M9 8.5 9 14"/><path d="M15 8.5 15 14"/><path d="M6.5 13.5C6.5 9.5 8.5 7.5 11 7.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-inclcurl" viewBox="0 0 24 24"><path d="M3 21h12"/><path d="M5 21 15.5 9.5"/><path d="M15.5 9.5v11.5"/><circle cx="16" cy="7" r="1.8"/><path d="M14.5 10.5 12.5 16"/><path d="M9.2 19h4.6"/><path d="M9.2 16.8v4.4"/><path d="M13.8 16.8v4.4"/><path d="M14.5 17.5C12 15 11 13.5 11.5 11.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-conccurl" viewBox="0 0 24 24"><path d="M2.5 21h19"/><path d="M3.5 11.5 10.5 18.5"/><circle cx="6" cy="5.5" r="1.9"/><path d="M7 7.5 11 12"/><path d="M11 12 13.5 17"/><path d="M11.6 19h4.8"/><path d="M11.6 16.8v4.4"/><path d="M16.4 16.8v4.4"/><path d="M17 17.5C16.5 14 15 12.5 12.5 12" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-preacher" viewBox="0 0 24 24"><path d="M3 21h11"/><path d="M5 21 16 10"/><path d="M8 16h7"/><circle cx="17.5" cy="8" r="1.9"/><path d="M15 12 11.5 15.5"/><path d="M4 19.5h10"/><path d="M7 16.9v5.2"/><path d="M11 16.9v5.2"/><path d="M5 18v3"/><path d="M13 18v3"/><path d="M8.5 17.5 8 19.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-hammer" viewBox="0 0 24 24"><path d="M15.5 4.5h5"/><path d="M18 4.5v3.5"/><path d="M15.5 8h5"/><path d="M18 8v6"/><path d="M15.5 14h5"/><path d="M18 14v3.5"/><path d="M15.5 17.5h5"/><circle cx="6.5" cy="5.5" r="2"/><path d="M6.5 7.5v9"/><path d="M6.5 10 18 10.8"/><path d="M11.5 17C14 16.5 16 15 17 12.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-squat" viewBox="0 0 24 24"><path d="M2.5 6h19"/><path d="M5.5 3.4v5.2"/><path d="M18.5 3.4v5.2"/><path d="M3.5 4.5v3"/><path d="M20.5 4.5v3"/><circle cx="12" cy="10" r="1.9"/><path d="M12 12v3.5"/><path d="M12 15.5 8.5 18.5 8.5 21.5"/><path d="M12 15.5 15.5 18.5 15.5 21.5"/><path d="M9 8h6"/></symbol><symbol id="i-frontsquat" viewBox="0 0 24 24"><path d="M2 11h13"/><path d="M5 8.4v5.2"/><path d="M12 8.4v5.2"/><path d="M3 9.5v3"/><path d="M14 9.5v3"/><circle cx="13" cy="5" r="1.9"/><path d="M13 7v2.5"/><path d="M13 12.5v3"/><path d="M13 15.5 9.5 18.5 9.5 21.5"/><path d="M13 15.5 16.5 18.5 16.5 21.5"/></symbol><symbol id="i-legpress" viewBox="0 0 24 24"><path d="M2 21h8"/><path d="M2 21V14"/><circle cx="4.5" cy="11.5" r="1.9"/><path d="M6 13 11 16"/><path d="M11 16 15 12.5"/><path d="M13 8.5 21 14.5"/><path d="M14.6 6.4 22.5 12.4"/><path d="M16.5 18.5 20.5 15.5"/><path d="M18.8 18.9 21 15.4"/><path d="M17.7 15.9 21 15.4"/></symbol><symbol id="i-legext" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.9"/><path d="M5 8v6"/><path d="M5 14h6.5"/><path d="M11.5 14v5.5"/><path d="M13 19C17 18.5 20 16 21 12.5" stroke-dasharray="2 2.2" opacity=".65"/><path d="M11.5 14 20 11.5"/><path d="M18.6 9.6 21 11.5"/><path d="M18.8 13.6 21 11.5"/></symbol><symbol id="i-legcurl" viewBox="0 0 24 24"><path d="M2 18h12"/><path d="M4.5 18v3"/><circle cx="4" cy="15" r="1.8"/><path d="M6 15h8"/><path d="M14 15.5 20 16.5"/><path d="M20 16.5 21 9"/><path d="M16 20.5C19.5 20 22 17.5 22 13" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-rdl" viewBox="0 0 24 24"><circle cx="4" cy="5.5" r="2"/><path d="M6 6.5 16 10.5"/><path d="M16 10.5 16.5 21"/><path d="M5 17h11"/><path d="M8 14.4v5.2"/><path d="M13 14.4v5.2"/><path d="M6 15.5v3"/><path d="M15 15.5v3"/><path d="M10 8.5v6.5"/><path d="M19.5 13C20.5 10 20 7.5 18 6" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-lunge" viewBox="0 0 24 24"><circle cx="11" cy="4.5" r="1.9"/><path d="M11 6.5v6"/><path d="M11 12.5 5.5 16.5 5.5 21"/><path d="M11 12.5 17 15 17 21"/><path d="M8 8.5 6 12"/><path d="M14 8.5 16 12"/></symbol><symbol id="i-calfstand" viewBox="0 0 24 24"><path d="M2.5 18h9"/><path d="M11.5 18v3.5"/><path d="M11.5 21.5H21"/><path d="M12 3.5v9"/><path d="M12 12.5 9 15.5"/><path d="M9 15.5 9 17.5"/><path d="M6.5 17.5h5"/><path d="M17 14.5 17 9"/><path d="M15 11 17 8.6"/><path d="M19 11 17 8.6"/></symbol><symbol id="i-calfseat" viewBox="0 0 24 24"><path d="M2.5 8.5h9"/><path d="M11.5 8.5v10"/><path d="M11.5 18.5H4"/><path d="M3.5 5.5h7.5"/><path d="M6.5 2.9v5.2"/><path d="M8 2.9v5.2"/><path d="M4.5 4v3"/><path d="M10 4v3"/><path d="M11.5 12h5"/><path d="M16.5 12v6.5"/><path d="M14 18.5h5"/><path d="M21 15.5 21 10.5"/><path d="M19.4 12 21 10"/><path d="M22.6 12 21 10"/></symbol><symbol id="i-romanchair" viewBox="0 0 24 24"><path d="M3.5 21h8"/><path d="M7 21v-6"/><path d="M4 15h8"/><path d="M12 15 19 9.5"/><circle cx="20.5" cy="8" r="1.8"/><path d="M12 15 12 18.5"/><path d="M9.5 18.5h5"/><path d="M14 20C18 19 20.5 16 21 12.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-legraise" viewBox="0 0 24 24"><path d="M3.5 3h17"/><path d="M9 3v3"/><path d="M15 3v3"/><circle cx="12" cy="8.5" r="1.9"/><path d="M12 10.5v5"/><path d="M12 15.5 19 15.5"/><path d="M12 21C16 21 19 19 20 16.5" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-crunch" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="6.5" cy="12.5" r="1.8"/><path d="M8.2 13.5 12.5 16.5"/><path d="M12.5 16.5 17 13 17 20.5"/><path d="M12.5 16.5 21 20.5"/><path d="M5.5 16C6.5 13.5 8 12 10 11" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-bicycle" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="5" cy="12.5" r="1.8"/><path d="M6.8 13.2 11 15.5"/><path d="M11 15.5 15.5 12 18 15"/><path d="M11 15.5 16 20.5"/><path d="M7 11 13.5 13"/></symbol><symbol id="i-plank" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="4.5" cy="10.5" r="1.8"/><path d="M6.4 11.5 19 15.5"/><path d="M6.5 12.5 6 17.5"/><path d="M4 17.5h4.5"/><path d="M19 15.5 20 20.5"/><path d="M8 14.5 18 18" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-hip" viewBox="0 0 24 24"><path d="M2.5 21h19"/><circle cx="9" cy="5.5" r="1.9"/><path d="M9 7.5v6"/><path d="M9 13.5 4 17 4 21"/><path d="M9 13.5 15.5 15.5 15.5 21"/><path d="M9 9.5 12.5 12"/></symbol><symbol id="i-thor" viewBox="0 0 24 24"><circle cx="9" cy="4.5" r="1.6"/><circle cx="9" cy="9" r="1"/><circle cx="9" cy="12.5" r="1"/><circle cx="9" cy="16" r="1"/><circle cx="9" cy="19.5" r="1"/><path d="M12 7.5A7 7 0 0 1 12 16.5" stroke-dasharray="2 2.2" opacity=".7"/><path d="M12 16.5 14.2 15.6"/><path d="M12 16.5 12.6 14.2"/></symbol><symbol id="i-pig" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="6" cy="9" r="1.9"/><path d="M7.6 10.2 12 13.5"/><path d="M12 13.5 5 17 5 20.5"/><path d="M12 13.5 21 20"/><path d="M8 12.5 4.5 15"/></symbol><symbol id="i-sho" viewBox="0 0 24 24"><circle cx="12" cy="17" r="2"/><path d="M12 19v2.5"/><path d="M12 12h-3.5"/><path d="M12 12h3.5"/><path d="M3 4.5h18"/><path d="M6 1.9v5.2"/><path d="M18 1.9v5.2"/><path d="M4 3v3"/><path d="M20 3v3"/><path d="M4 12C4 6.5 8 3 12 3 16 3 20 6.5 20 12" stroke-dasharray="2 2.2" opacity=".65"/></symbol><symbol id="i-q-pap" viewBox="0 0 24 24"><path d="M3 15h12"/><path d="M3 12.6v4.8"/><path d="M12 12.6v4.8"/><path d="M15 15h4.5"/><path d="M17.5 12.6v4.8"/><path d="M8.5 9.5c1.5-1 1.5-2.5 0-3.5" stroke-dasharray="2 1.6" opacity=".6"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-alk" viewBox="0 0 24 24"><path d="M7 4h10"/><path d="M7 4c0 4 2.4 6 5 6s5-2 5-6"/><path d="M12 10v7"/><path d="M8.5 17h7"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-piwo" viewBox="0 0 24 24"><path d="M5 6h10v13H5z"/><path d="M15 9h3.5v6H15"/><path d="M8 9v7"/><path d="M11.5 9v7"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-cukier" viewBox="0 0 24 24"><path d="M6 10h12v9H6z"/><path d="M6 10 9 6h12l-3 4"/><path d="M18 10v9l3-4V6"/><path d="M9.5 13.5h1.5"/><path d="M13 15.5h1.5"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-tel" viewBox="0 0 24 24"><path d="M7 2.5h10v19H7z"/><path d="M10.5 4.5h3"/><path d="M10 19.5h4"/><path d="M12 8v6" stroke-dasharray="2 1.8" opacity=".7"/><path d="M10 12l2 2 2-2"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-fast" viewBox="0 0 24 24"><path d="M4 8.5c0-3 3.6-5 8-5s8 2 8 5"/><path d="M3.5 11.5h17"/><path d="M4.5 14.5h15"/><path d="M4 17.5c0 2 3.6 3 8 3s8-1 8-3"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-energ" viewBox="0 0 24 24"><path d="M7.5 4h9v16h-9z"/><path d="M7.5 7.5h9"/><path d="M7.5 16.5h9"/><path d="M12 9.5l-1.6 3h3.2l-1.6 3"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-kawa" viewBox="0 0 24 24"><path d="M4.5 8h12v7a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/><path d="M16.5 10h3a2.5 2.5 0 0 1 0 5h-3"/><path d="M8 5.5c1-1 1-2 0-3" stroke-dasharray="2 1.5" opacity=".6"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-porn" viewBox="0 0 24 24"><path d="M2.5 5h19v12h-19z"/><path d="M9 20h6"/><path d="M12 17v3"/><path d="M7.5 11c1.6-2.2 7.4-2.2 9 0-1.6 2.2-7.4 2.2-9 0"/><circle cx="12" cy="11" r="1.4"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-hazard" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><circle cx="8.5" cy="8.5" r="1.1"/><circle cx="15.5" cy="15.5" r="1.1"/><circle cx="12" cy="12" r="1.1"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-paznokcie" viewBox="0 0 24 24"><path d="M8 20v-6"/><path d="M8 14V7.5a1.4 1.4 0 0 1 2.8 0V13"/><path d="M10.8 12V6a1.4 1.4 0 0 1 2.8 0v6"/><path d="M13.6 12.5V7.5a1.4 1.4 0 0 1 2.8 0V15a5 5 0 0 1-5 5H8"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-prokra" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8"/><path d="M12 7.5v5l3.5 2"/><path d="M12 2.5v2"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-noc" viewBox="0 0 24 24"><path d="M2.5 17h19"/><path d="M2.5 13.5h13a3.5 3.5 0 0 1 3.5 3.5"/><path d="M2.5 10v10"/><path d="M21.5 17v3"/><circle cx="6.5" cy="11" r="1.8"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-zakupy" viewBox="0 0 24 24"><path d="M2.5 4.5h3l2.5 11h10"/><path d="M6.5 8h14l-1.7 6H8"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-social" viewBox="0 0 24 24"><path d="M3 5.5h18v11H12l-5 4v-4H3z"/><path d="M12 13.5c-2.2-1.6-3.2-2.6-3.2-3.9a1.9 1.9 0 0 1 3.2-1.3 1.9 1.9 0 0 1 3.2 1.3c0 1.3-1 2.3-3.2 3.9"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-q-narzek" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M9.5 10.5c1.5 1.4 3.5 1.4 5 0"/><circle cx="10.2" cy="7" r=".9"/><circle cx="13.8" cy="7" r=".9"/><path d="M18 14c1.6 1.2 2.6 2.6 3 4.4" stroke-dasharray="2 1.6" opacity=".6"/><path d="M3.6 20.4 9.6 14.4"/><path d="M14.4 9.6 20.4 3.6"/></symbol><symbol id="i-a-kolba" viewBox="0 0 24 24"><path d="M9 2.5h6"/><path d="M10 2.5v6.2L4.9 18.4a2 2 0 0 0 1.7 3h10.8a2 2 0 0 0 1.7-3L14 8.7V2.5"/><path d="M7.4 15h9.2"/><circle cx="10.6" cy="18" r=".9"/><circle cx="13.6" cy="19.2" r=".7"/></symbol><symbol id="i-a-fiolka" viewBox="0 0 24 24"><path d="M8.4 2.5h7.2v3H8.4z"/><path d="M9.5 5.5v13a2.5 2.5 0 0 0 5 0v-13"/><path d="M9.5 13.5h5"/><circle cx="11.4" cy="17" r=".8"/><circle cx="13.4" cy="19" r=".6"/></symbol><symbol id="i-a-retorta" viewBox="0 0 24 24"><circle cx="8.5" cy="15" r="5.6"/><path d="M12.1 10.7c2.9-2.5 6-4.1 9.4-4.8"/><path d="M13.9 13.7c2.5-2.1 5.2-3.6 8.1-4.5"/><path d="M21.5 5.9 22 9.2"/></symbol><symbol id="i-a-waga" viewBox="0 0 24 24"><path d="M12 4.5v16"/><path d="M8 20.5h8"/><circle cx="12" cy="3" r="1.2"/><path d="M3.5 7.5h17"/><path d="M4 7.5 1.6 13h4.8z"/><path d="M20 7.5 17.6 13h4.8z"/></symbol><symbol id="i-a-kociol" viewBox="0 0 24 24"><path d="M3.2 10.5h17.6"/><path d="M4.6 10.5c0 4.6 3.3 8 7.4 8s7.4-3.4 7.4-8"/><path d="M7.6 17.6 6 21.5"/><path d="M16.4 17.6 18 21.5"/><path d="M9.8 7.5c0-1.6 1.6-1.6 1.6-3.2" stroke-dasharray="2 1.6" opacity=".6"/><path d="M13.6 7.5c0-1.6 1.6-1.6 1.6-3.2" stroke-dasharray="2 1.6" opacity=".6"/></symbol><symbol id="i-a-mozdzierz" viewBox="0 0 24 24"><path d="M3.4 11h17.2"/><path d="M5 11c0 4 3.1 7 7 7s7-3 7-7"/><path d="M12 18v2.5"/><path d="M8.5 20.5h7"/><path d="M17.6 3.4 11.4 12"/><circle cx="18.6" cy="2.6" r="1.5"/></symbol><symbol id="i-a-krysztal" viewBox="0 0 24 24"><path d="M12 2.5 4.5 9.5 12 21.5 19.5 9.5z"/><path d="M4.5 9.5h15"/><path d="M9 9.5 12 21.5 15 9.5"/><path d="M12 2.5 9 9.5"/><path d="M12 2.5 15 9.5"/></symbol><symbol id="i-a-probowki" viewBox="0 0 24 24"><path d="M4.3 3h7"/><path d="M5.4 3v14a2.6 2.6 0 0 0 5.2 0V3"/><path d="M5.4 12h5.2"/><path d="M12.7 3h7"/><path d="M13.8 3v14a2.6 2.6 0 0 0 5.2 0V3"/><path d="M13.8 14.5h5.2"/></symbol><symbol id="i-a-ziola" viewBox="0 0 24 24"><path d="M12 21.5V6.5"/><path d="M12 13.5c-4.2 0-5.9-2.1-5.9-5.3 3.2 0 5.9 1.6 5.9 5.3"/><path d="M12 13.5c4.2 0 5.9-2.1 5.9-5.3-3.2 0-5.9 1.6-5.9 5.3"/><path d="M12 6.5c0-1.9 1-3.2 2.6-4-.2 2.3-1 3.5-2.6 4"/></symbol><symbol id="i-a-grzyb" viewBox="0 0 24 24"><path d="M3.4 11c0-4.3 3.9-7 8.6-7s8.6 2.7 8.6 7z"/><path d="M3.4 11h17.2"/><path d="M9.4 11v7a2.6 2.6 0 0 0 5.2 0v-7"/><circle cx="8.4" cy="8" r="1.1"/><circle cx="14.2" cy="6.9" r="1.4"/></symbol><symbol id="i-a-ksiega" viewBox="0 0 24 24"><path d="M4 4.5A2 2 0 0 1 6 2.5h13.5v16H6a2 2 0 0 0-2 2z"/><path d="M4 20.5A2 2 0 0 1 6 18.5"/><path d="M19.5 18.5v3H6"/><path d="M12.2 5.9 14.9 14.2 7.8 9.1h8.8L9.5 14.2z"/></symbol><symbol id="i-a-klepsydra" viewBox="0 0 24 24"><path d="M5.6 2.5h12.8"/><path d="M5.6 21.5h12.8"/><path d="M7.4 2.5v4L12 12l-4.6 5.5v4"/><path d="M16.6 2.5v4L12 12l4.6 5.5v4"/><path d="M9.4 19.5h5.2"/><path d="M12 11v3.5" stroke-dasharray="1.6 1.6" opacity=".7"/></symbol><symbol id="i-a-swieca" viewBox="0 0 24 24"><path d="M12 2.2c1.9 2.1 2.8 3.5 2.8 4.8a2.8 2.8 0 0 1-5.6 0c0-1.3.9-2.7 2.8-4.8z"/><path d="M12 11.2V9.8"/><path d="M8.4 11.2h7.2v9H8.4z"/><path d="M6.8 20.2h10.4"/><path d="M10.2 13.6v3.2" opacity=".55"/></symbol><symbol id="i-a-siarka" viewBox="0 0 24 24"><path d="M12 2.5 6.2 11.5h11.6z"/><path d="M12 11.5v9.5"/><path d="M8.4 16.4h7.2"/></symbol><symbol id="i-a-rtec" viewBox="0 0 24 24"><path d="M8 2.5a4 4 0 0 0 8 0"/><circle cx="12" cy="10.6" r="4"/><path d="M12 14.6v6.6"/><path d="M8.9 18.2h6.2"/></symbol><symbol id="i-a-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/></symbol><symbol id="i-a-kamien" viewBox="0 0 24 24"><path d="M2.8 2.8h18.4v18.4H2.8z"/><circle cx="12" cy="12" r="7"/><path d="M12 6.6 17 15.2H7z"/><circle cx="12" cy="13.2" r="2.5"/></symbol><symbol id="i-a-eliksir" viewBox="0 0 24 24"><path d="M9.6 2.5h4.8v3.4l3 3.4a5 5 0 0 1 1.2 3.3v5.9a2.5 2.5 0 0 1-2.5 2.5H7.9a2.5 2.5 0 0 1-2.5-2.5v-5.9a5 5 0 0 1 1.2-3.3l3-3.4z"/><path d="M5.6 13.8h12.8"/><circle cx="9.7" cy="16.6" r=".9"/><circle cx="14.3" cy="19.2" r=".6"/></symbol><symbol id="i-b-brzuch" viewBox="0 0 24 24"><path d="M7.6 3.3c-.7 3.3-1.1 6.4-1.1 9.2 0 5.3 2.5 8.5 5.5 8.5s5.5-3.2 5.5-8.5c0-2.8-.4-5.9-1.1-9.2"/><path d="M12 6.8V19.5"/><path d="M7.2 9.3h9.6"/><path d="M7.4 13h9.2"/><path d="M8.4 16.6h7.2"/></symbol><symbol id="i-b-barki" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2"/><path d="M4.4 12.6c0-3.4 3.4-5.6 7.6-5.6s7.6 2.2 7.6 5.6"/><path d="M4.4 12.6c0 2.6 1.8 4.4 4 4.4 1.9 0 3.3-1.3 3.6-3.1"/><path d="M19.6 12.6c0 2.6-1.8 4.4-4 4.4-1.9 0-3.3-1.3-3.6-3.1"/><path d="M6.7 16.8 5.7 20.6"/><path d="M17.3 16.8l1 3.8"/></symbol><symbol id="i-b-serce" viewBox="0 0 24 24"><path d="M12 20.6C7 17 2.8 13.9 2.8 9.9A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 9.2 2.5c0 4-4.2 7.1-9.2 10.7z"/><path d="M3.6 12.4h4l1.6-2.8 2.2 5 1.8-3.2h3.6"/></symbol><symbol id="i-b-calosc" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.2"/><path d="M12 6.2v7.6"/><path d="M4.4 9.2 12 7.8l7.6 1.4"/><path d="M12 13.8 7.8 17.4v4.2"/><path d="M12 13.8l4.2 3.6v4.2"/></symbol><symbol id="i-n-dzis" viewBox="0 0 24 24"><path d="M3.8 6.4h16.4v14H3.8z"/><path d="M3.8 10.4h16.4"/><path d="M8.4 3.4v4"/><path d="M15.6 3.4v4"/><circle cx="12" cy="15.4" r="2.3"/></symbol><symbol id="i-n-trening" viewBox="0 0 24 24"><path d="M2.4 9.6v4.8"/><path d="M5.2 7.2v9.6"/><path d="M18.8 7.2v9.6"/><path d="M21.6 9.6v4.8"/><path d="M5.2 12h13.6"/></symbol><symbol id="i-n-zywienie" viewBox="0 0 24 24"><path d="M9 2.8h6"/><path d="M10 2.8v6.4L5.3 18a1.9 1.9 0 0 0 1.6 2.9h10.2a1.9 1.9 0 0 0 1.6-2.9L14 9.2V2.8"/><path d="M7.4 15h9.2"/></symbol><symbol id="i-n-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.6v3"/><path d="M12 19.4v3"/><path d="M1.6 12h3"/><path d="M19.4 12h3"/></symbol><symbol id="i-n-statsy" viewBox="0 0 24 24"><path d="M3 20.6h18"/><path d="M5.6 20.6v-5.4h3.1v5.4z"/><path d="M10.4 20.6V8.2h3.2v12.4z"/><path d="M15.3 20.6v-8.6h3.1v8.6z"/></symbol></defs></svg>
 
 <!-- HEADER: Year Progress -->
 <div id="header">
@@ -910,6 +924,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
     <div id="zalegle-wrap"></div>
     <div class="plan-grid" id="plan-grid"></div>
     <button class="btn sm b3" onclick="openModal('plan-modal')" style="margin-top:12px">+ Własny plan</button>
+    <button class="btn sm b3" onclick="openPlanyWidocznosc()" style="margin-top:8px">⚙ Które plany pokazywać</button>
 
     <div class="section-title tap" onclick="showPage('stats');setTimeout(function(){var e=document.getElementById('stats-workout');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});},120)" style="cursor:pointer">📈 Ten tydzień <span class="bento-go">›</span></div>
     <div id="workout-week-stats"></div>
@@ -1341,11 +1356,20 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
 <div class="overlay" id="mp-lib-modal">
 <div class="modal">
   <button class="modal-close" onclick="closeModal('mp-lib-modal')">&#10005;</button>
-  <div class="modal-title">DO MIĘDZYPLANOWYCH</div>
-  <div class="fg-sub" style="margin-bottom:10px">Wybierz z tego, co aplikacja już zna. Wybrane ćwiczenia będą leżały pod każdym planem — historia i rekordy zostają te same, co w planie macierzystym.</div>
+  <div class="modal-title">DORZUĆ NA DZIŚ</div>
+  <div class="fg-sub" style="margin-bottom:10px">Wybierz z tego, co aplikacja już zna. Ćwiczenie wejdzie tylko do <b>dzisiejszego</b> treningu — historia i rekordy zostają te same, co w planie macierzystym. Jutro plan wygląda jak zwykle.</div>
   <input id="mp-lib-szukaj" placeholder="Szukaj — np. brzuch, nogi, plecy, squat..." oninput="renderMpLib()">
   <div id="mp-lib-lista" style="max-height:52vh;overflow-y:auto;margin-top:10px"></div>
   <button class="btn b2" id="mp-lib-ok" onclick="mpDodajWybrane()" style="margin-top:14px">DODAJ</button>
+</div></div>
+
+<!-- WIDOCZNOSC PLANOW -->
+<div class="overlay" id="plany-widok-modal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('plany-widok-modal')">&#10005;</button>
+  <div class="modal-title">KTÓRE PLANY POKAZYWAĆ</div>
+  <div class="fg-sub" style="margin-bottom:10px">Schowany plan znika z ekranu wyboru, ale nic nie traci: ćwiczenia, historia i statystyki zostają. Możesz go włączyć z powrotem tutaj.</div>
+  <div id="plany-widok-lista" style="max-height:56vh;overflow-y:auto"></div>
 </div></div>
 
 <!-- ZADANIE -->
@@ -1586,11 +1610,11 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
 
 <!-- ===== DOLNA NAWIGACJA ===== -->
 <nav id="nav">
-  <button class="nav-btn active" onclick="showPage('today')" id="nav-today"><span class="nav-icon">🗺</span>DZIŚ</button>
-  <button class="nav-btn" onclick="showPage('workout')" id="nav-workout"><span class="nav-icon">⚔</span>TRENING</button>
-  <button class="nav-btn" onclick="showPage('nutrition')" id="nav-nutrition"><span class="nav-icon">🧪</span>ŻYWIENIE</button>
-  <button class="nav-btn" onclick="showPage('focus')" id="nav-focus"><span class="nav-icon">🔮</span>FOCUS</button>
-  <button class="nav-btn" onclick="showPage('stats')" id="nav-stats"><span class="nav-icon">📊</span>STATSY</button>
+  <button class="nav-btn active" onclick="showPage('today')" id="nav-today"><span class="nav-icon"><svg class="exi"><use href="#i-n-dzis"/></svg></span>DZIŚ</button>
+  <button class="nav-btn" onclick="showPage('workout')" id="nav-workout"><span class="nav-icon"><svg class="exi"><use href="#i-n-trening"/></svg></span>TRENING</button>
+  <button class="nav-btn" onclick="showPage('nutrition')" id="nav-nutrition"><span class="nav-icon"><svg class="exi"><use href="#i-n-zywienie"/></svg></span>ŻYWIENIE</button>
+  <button class="nav-btn" onclick="showPage('focus')" id="nav-focus"><span class="nav-icon"><svg class="exi"><use href="#i-n-focus"/></svg></span>FOCUS</button>
+  <button class="nav-btn" onclick="showPage('stats')" id="nav-stats"><span class="nav-icon"><svg class="exi"><use href="#i-n-statsy"/></svg></span>STATSY</button>
 </nav>
 
 <script>
@@ -1673,9 +1697,10 @@ function defaultState() {
       { id:'pull',   name:'PULL',   icon:'🏋', color:'#3DE1FF', builtin:true },
       { id:'mob',    name:'MOB',    icon:'🧘', color:'#A45BFF', builtin:true },
       { id:'legs',   name:'NOGI',   icon:'🦵', color:'#6D9BFF', builtin:true },
-      { id:'abs',    name:'BRZUCH', icon:'🌊', color:'#7FF3FF', builtin:true },
+      { id:'abs',    name:'BRZUCH', icon:'ex:b-brzuch', color:'#7FF3FF', builtin:true },
       { id:'cardio', name:'CARDIO', icon:'🏃', color:'#2E6BFF', builtin:true },
     ],
+    hiddenPlans: [],       // plany schowane z ekranu wyboru (historia zostaje)
     planRestMin: { push:2.5, pull:2.5, legs:3, abs:1, mob:0.5, cardio:0 },  // per-plan rest timer
     builtinExercises: {
       push: [
@@ -1966,7 +1991,23 @@ function applyMigrations(parsed) {
   if (!parsed.zakupy) parsed.zakupy = { items: [], historia: {} };
   if (!parsed.sesjaDzien) parsed.sesjaDzien = {};
   (parsed.tasks || []).forEach(function (t) { if (!t.status) t.status = 'normalne'; });
+  if (!parsed.hiddenPlans) parsed.hiddenPlans = [];
+  // BRZUCH mial fale — jedyna ikone planu, ktora nie mowila nic o planie.
+  // Podmieniamy TYLKO ja, zeby nie nadpisac ikony wybranej przez uzytkownika.
+  (parsed.workoutPlans || []).forEach(function (p) {
+    if (p.id === 'abs' && p.icon === '\uD83C\uDF0A') p.icon = 'ex:b-brzuch';
+  });
   if (!parsed.dorzucone) parsed.dorzucone = {};
+  // Dorzucenia sa z definicji jednodniowe, wiec starsze dni to martwy balast,
+  // ktory rosl bez konca. Zostawiamy tydzien — tyle, zeby zalegly trening
+  // sprzed kilku dni dalo sie jeszcze domknac z kompletem cwiczen.
+  (function () {
+    const granica = Date.now() - 7 * 864e5;
+    Object.keys(parsed.dorzucone).forEach(function (d) {
+      const t = Date.parse(d);
+      if (!isNaN(t) && t < granica) delete parsed.dorzucone[d];
+    });
+  })();
   if (parsed.restTimer === undefined) parsed.restTimer = null;
   if (parsed.alarmWTle === undefined) parsed.alarmWTle = false;
   if (!parsed.focusGoals) parsed.focusGoals = [];
@@ -2281,6 +2322,7 @@ document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e
 const ICONS = {
   'Alchemia':     ['ex:a-kolba','ex:a-fiolka','ex:a-retorta','ex:a-waga','ex:a-kociol','ex:a-mozdzierz','ex:a-krysztal','ex:a-probowki','ex:a-ziola','ex:a-grzyb','ex:a-ksiega','ex:a-klepsydra','ex:a-swieca','ex:a-siarka','ex:a-rtec','ex:a-sol','ex:a-kamien','ex:a-eliksir'],
   'Rzucanie':     ['ex:q-pap','ex:q-alk','ex:q-piwo','ex:q-cukier','ex:q-tel','ex:q-fast','ex:q-energ','ex:q-kawa','ex:q-porn','ex:q-hazard','ex:q-paznokcie','ex:q-prokra','ex:q-noc','ex:q-zakupy','ex:q-social','ex:q-narzek'],
+  'Partie ciała': ['ex:b-brzuch','ex:plank','ex:legraise','ex:b-barki','ex:ohp','ex:bench','ex:bbrow','ex:curls','ex:squat','ex:calfstand','ex:b-serce','ex:b-calosc'],
   'Ćwiczenia':    ['ex:bench','ex:inclbench','ex:flyes','ex:dips','ex:pullover','ex:crossover','ex:ohp','ex:arnoldpress','ex:lateral','ex:reardelt','ex:upright','ex:cgbench','ex:skullcrusher','ex:pushdown','ex:dead','ex:chinup','ex:bbrow','ex:tbar','ex:onearmrow','ex:cablerow','ex:shrug','ex:curls','ex:inclcurl','ex:conccurl','ex:preacher','ex:hammer','ex:squat','ex:frontsquat','ex:legpress','ex:legext','ex:legcurl','ex:rdl','ex:lunge','ex:calfstand','ex:calfseat','ex:romanchair','ex:legraise','ex:crunch','ex:bicycle','ex:plank','ex:hip','ex:thor','ex:pig','ex:sho'],
   'Siłownia':      ['🏋','💪','🤸','🧗','🏃','🚴','🥊','⛹','🏊','🤺','🏇','🚵','🤼','🤾','🎽','👟'],
   'Zdrowie':       ['❤','🫀','🧠','🦷','🦴','😴','💊','🩺','🩹','💉','🧬','🫁','🩻','⚕','🏥','🌡'],
@@ -3480,6 +3522,33 @@ function dorzuconeDzis(planId) {
 }
 function jestDorzucone(planId, exId) { return dorzuconeDzis(planId).indexOf(exId) >= 0; }
 
+// Cwiczenie po id, gdziekolwiek mieszka. Goscie na dzis moga pochodzic z
+// dowolnego planu, nie tylko z puli miedzyplanowych, wiec szukanie wylacznie
+// po `miedzyplanowe()` gubiloby polowe z nich.
+function znajdzCwiczenieGlob(id) {
+  const c = (S.customExercises || []).find(function (e) { return e.id === id; });
+  if (c) return c;
+  const b = S.builtinExercises || {};
+  for (const k in b) {
+    const e = (b[k] || []).find(function (x) { return x.id === id; });
+    if (e) return e;
+  }
+  return null;
+}
+
+// Kasowanie wlasnego cwiczenia miedzyplanowego. Dotad nie bylo na to ZADNEJ
+// drogi: raz dodane do puli zostawalo w niej na zawsze i lista rosla.
+function usunZBiblioteki(id) {
+  const ex = (S.customExercises || []).find(function (e) { return e.id === id; });
+  if (!ex) return;
+  confirmDlg('Usun\u0105\u0107 "' + ex.name + '" z mi\u0119dzyplanowych? Historia tego \u0107wiczenia zostaje.', function () {
+    S.customExercises = S.customExercises.filter(function (e) { return e.id !== id; });
+    const i = _mpWybrane.indexOf(id); if (i >= 0) _mpWybrane.splice(i, 1);
+    save(); renderMpLib(); renderWorkout();
+    showToast('Usuni\u0119te z mi\u0119dzyplanowych.');
+  });
+}
+
 function dorzucCwiczenie(exId) {
   const d = new Date().toDateString(), p = S.currentPlan;
   if (!S.dorzucone) S.dorzucone = {};
@@ -3487,7 +3556,7 @@ function dorzucCwiczenie(exId) {
   if (!S.dorzucone[d][p]) S.dorzucone[d][p] = [];
   if (S.dorzucone[d][p].indexOf(exId) < 0) S.dorzucone[d][p].push(exId);
   save(); renderWorkout();
-  const ex = miedzyplanowe().find(function (e) { return e.id === exId; });
+  const ex = znajdzCwiczenieGlob(exId);
   showToast((ex ? ex.name : 'Ćwiczenie') + ' \u2014 dorzucone na dzi\u015B');
   setTimeout(function () {
     const el = document.getElementById('exc-' + exId);
@@ -3499,7 +3568,7 @@ function cofnijDorzucenie(exId) {
   const d = new Date().toDateString(), p = S.currentPlan;
   const lista = ((S.dorzucone || {})[d] || {})[p];
   if (!lista) return;
-  const ex = miedzyplanowe().find(function (e) { return e.id === exId; });
+  const ex = znajdzCwiczenieGlob(exId);
   const zrobione = ((S.currentSets[p] || {})[exId] || []).some(function (s) { return s.done; });
   const pytanie = zrobione
     ? 'Ma\u0142o tego: masz tu ju\u017C odhaczone serie. Wyj\u0105\u0107 "' + (ex ? ex.name : 'to \u0107wiczenie') + '" z dzisiejszego treningu razem z nimi?'
@@ -3517,15 +3586,24 @@ function cofnijDorzucenie(exId) {
 // Wszystko, co apka zna: wbudowane cwiczenia kazdego planu plus wlasne
 // przypisane do planow. Cardio pomijamy — nie jest cwiczeniem na serie.
 function bibliotekaMp() {
-  const wPuli = miedzyplanowe().map(function (e) { return e.id; });
+  // "juz" znaczy teraz "jest juz w DZISIEJSZYM treningu", a nie "jest w puli".
+  // Dzieki temu nie da sie dodac drugi raz tego samego i lista nie puchnie.
+  const wPlanie = new Set(getExercises(S.currentPlan).map(function (e) { return e.id; }));
+  const skasowane = new Set(S.deletedBuiltins || []);
   const out = [];
   (S.workoutPlans || []).forEach(function (p) {
-    if (p.id === 'cardio') return;
-    const wbud = ((S.builtinExercises || {})[p.id] || []);
+    if (p.id === 'cardio' || planUkryty(p.id)) return;
+    const wbud = ((S.builtinExercises || {})[p.id] || [])
+      .filter(function (e) { return !skasowane.has(p.id + '::' + e.id); });
     const wlasne = (S.customExercises || []).filter(function (e) { return e.planId === p.id; });
     wbud.concat(wlasne).forEach(function (ex) {
-      out.push({ ex: ex, plan: p.name, juz: wPuli.indexOf(ex.id) >= 0 });
+      out.push({ ex: ex, plan: p.name, juz: wPlanie.has(ex.id) });
     });
+  });
+  // Wlasne miedzyplanowe na koncu, w osobnej grupie — tylko te da sie skasowac,
+  // bo tylko one sa dorobkiem uzytkownika, a nie trzonem aplikacji.
+  miedzyplanowe().forEach(function (ex) {
+    out.push({ ex: ex, plan: '\u2605 Mi\u0119dzyplanowe', mp: true, juz: wPlanie.has(ex.id) });
   });
   return out;
 }
@@ -3560,7 +3638,8 @@ function renderMpLib() {
         '<span class="lib-ico">' + exIco(r.ex.icon) + '</span>' +
         '<div class="lib-nazwa">' + esc(r.ex.name) +
           (r.ex.muscle ? '<span class="lib-partia">' + esc(r.ex.muscle) + '</span>' : '') + '</div>' +
-        (r.juz ? '<span class="hb-badge">ju\u017C w puli</span>' : '') +
+        (r.juz ? '<span class="hb-badge">ju\u017C w planie</span>' : '') +
+        (r.mp ? '<button class="lib-kosz" onclick="event.stopPropagation();usunZBiblioteki(\'' + r.ex.id + '\')" title="Usu\u0144 z mi\u0119dzyplanowych">\u2715</button>' : '') +
       '</div>';
     });
     el.innerHTML = html;
@@ -3576,27 +3655,24 @@ function mpZaznacz(id) {
   renderMpLib();
 }
 
+// Wybor z biblioteki wchodzi prosto do DZISIEJSZEGO treningu. Wczesniej
+// kazdy wybor dopisywal kopie cwiczenia do `customExercises` jako stale
+// "miedzyplanowe" — lista rosla po kazdym uzyciu, nigdy sie nie kurczyla i
+// nie bylo czym jej przyciac. Zapisywanie czegokolwiek na stale nie bylo tu
+// do niczego potrzebne: id cwiczenia wystarczy, zeby je co dzien odnalezc.
 function mpDodajWybrane() {
   if (!_mpWybrane.length) return;
-  const wszystkie = bibliotekaMp();
+  const d = new Date().toDateString(), p = S.currentPlan;
+  if (!S.dorzucone) S.dorzucone = {};
+  if (!S.dorzucone[d]) S.dorzucone[d] = {};
+  if (!S.dorzucone[d][p]) S.dorzucone[d][p] = [];
   let dodane = 0;
   _mpWybrane.forEach(function (id) {
-    const r = wszystkie.find(function (x) { return x.ex.id === id; });
-    if (!r || r.juz) return;
-    const ex = r.ex;
-    // ID ZOSTAJE TO SAMO. Historia, rekordy i "ostatnio robione" sa trzymane
-    // po id — nowe id znaczyloby, ze ten sam przysiad ma dwie osobne historie.
-    S.customExercises.push({
-      id: ex.id, planId: PLAN_MP, icon: ex.icon, name: ex.name,
-      desc: ex.desc || '', link: ex.link || '',
-      sets: ex.sets || 3, mode: exMode(ex),
-      reps: ex.reps || 10, secs: ex.secs || 45,
-      weight: ex.weight || 0, rest: ex.rest || 120, custom: true
-    });
-    dodane++;
+    if (S.dorzucone[d][p].indexOf(id) < 0) { S.dorzucone[d][p].push(id); dodane++; }
   });
+  _mpWybrane = [];
   save(); closeModal('mp-lib-modal'); renderWorkout();
-  showToast(dodane === 1 ? 'Dodane do mi\u0119dzyplanowych.' : ('Dodane do mi\u0119dzyplanowych: ' + dodane + '.'));
+  showToast(dodane === 1 ? 'Dorzucone na dzi\u015B.' : ('Dorzucone na dzi\u015B: ' + dodane + '.'));
 }
 
 // Nowe cwiczenie spoza biblioteki, od razu jako miedzyplanowe.
@@ -3609,21 +3685,36 @@ function openMpWlasne() {
 function plSerieMc(n) { return n === 1 ? '1 serii' : n + ' seriach'; }
 
 // Zamyka cwiczenie na tylu seriach, ile naprawde zostalo zrobionych.
-// Nieodhaczone serie sa USUWANE z dzisiejszego zestawu, a nie oznaczane
-// jakas nowa flaga: dzieki temu "komplet serii" dalej znaczy to samo w
-// calej aplikacji (zielona nazwa, objetosc, historia, punkty) i nie
-// powstaje drugie pojecie ukonczenia, ktore trzeba by wszedzie obsluzyc.
+// Nieodhaczone serie ZOSTAJA w zestawie z flaga `skip` i sa rysowane na
+// szaro. Wczesniej byly kasowane — znikal wtedy slad po tym, ze trening
+// zostal skrocony, a karta wygladala tak, jakby plan od poczatku mial
+// mniej serii. Historia, objetosc, rekordy i punkty i tak licza wylacznie
+// serie z `done`, wiec `skip` nie wchodzi im w droge.
 // Plan cwiczenia zostaje nietkniety — jutro wraca komplet serii.
 function zamknijCwiczenie(exId) {
   const arr = S.currentSets[S.currentPlan] && S.currentSets[S.currentPlan][exId];
   if (!arr) return;
   const zrobione = arr.filter(function (s) { return s.done; });
+  const otwarte = arr.filter(function (s) { return !s.done && !s.skip; });
   if (!zrobione.length) { showToast('Odhacz najpierw cho\u0107 jedn\u0105 seri\u0119.'); return; }
-  if (zrobione.length === arr.length) { showToast('To \u0107wiczenie ma ju\u017c komplet.'); return; }
-  S.currentSets[S.currentPlan][exId] = zrobione;
+  if (!otwarte.length) { showToast('To \u0107wiczenie jest ju\u017c zamkni\u0119te.'); return; }
+  otwarte.forEach(function (s) { s.skip = true; });
   save();
   renderExercises();
-  showToast('Zamkni\u0119te na ' + plSerieMc(zrobione.length) + '.');
+  showToast('Zamkni\u0119te na ' + plSerieMc(zrobione.length) + '. Reszta zostaje na szaro.');
+}
+
+// Przywraca pominiete serie do gry. Bez tego jedno tapniecie w "zakoncz"
+// bylo nieodwracalne, a pomylic sie jest latwo.
+function odblokujCwiczenie(exId) {
+  const arr = S.currentSets[S.currentPlan] && S.currentSets[S.currentPlan][exId];
+  if (!arr) return;
+  let ile = 0;
+  arr.forEach(function (s) { if (s.skip) { delete s.skip; ile++; } });
+  if (!ile) return;
+  save();
+  renderExercises();
+  showToast('Przywr\u00f3cone: ' + plSerie(ile) + '.');
 }
 
 // Zar wlacza sie na KAZDYM ekranie, dopoki sesja trwa — dolny panel jest
@@ -3647,8 +3738,8 @@ let _mpOtwarte = false;
 function przelaczMp() { _mpOtwarte = !_mpOtwarte; renderExercises(); }
 
 function pulaMiedzyplanowa() {
-  const pula = miedzyplanowe();
-  const wziete = pula.filter(function (e) { return jestDorzucone(S.currentPlan, e.id); }).length;
+  const goscie = dorzuconeDzis(S.currentPlan).map(znajdzCwiczenieGlob).filter(Boolean);
+  const wziete = goscie.length;
   // Wiersz pokazuje sie ZAWSZE, takze przy pustej puli: bez tego nie ma skad
   // sie dowiedziec, ze cos takiego w ogole istnieje. Ale to JEDEN wiersz —
   // opis, pula i przyciski wjezdzaja dopiero po tapnieciu.
@@ -3660,18 +3751,16 @@ function pulaMiedzyplanowa() {
     '</button>';
   if (!_mpOtwarte) return '<div class="mp-blok">' + wiersz + '</div>';
   return '<div class="mp-blok">' + wiersz + '<div class="mp-roz">' +
-    '<div class="mp-opis">Nie nale\u017C\u0105 do \u017Cadnego planu i le\u017C\u0105 pod ka\u017Cdym. Tapni\u0119cie dok\u0142ada \u0107wiczenie do <b>dzisiejszego</b> treningu \u2014 jutro plan wygl\u0105da jak zwykle.</div>' +
-    (pula.length
-      ? '<div class="mp-lista">' + pula.map(function (ex) {
-          const w = jestDorzucone(S.currentPlan, ex.id);
-          return '<div class="mp-chip' + (w ? ' wzieta' : '') + '" onclick="' +
-            (w ? 'cofnijDorzucenie' : 'dorzucCwiczenie') + '(\'' + ex.id + '\')">' +
-            exIco(ex.icon) + '<span>' + esc(ex.name) + '</span><b>' + (w ? '\u2713' : '+') + '</b></div>';
+    '<div class="mp-opis">\u0106wiczenie wchodzi tylko do <b>dzisiejszego</b> treningu \u2014 jutro plan wygl\u0105da jak zwykle. Nic nie dopisuje si\u0119 na sta\u0142e.</div>' +
+    (goscie.length
+      ? '<div class="mp-lista">' + goscie.map(function (ex) {
+          return '<div class="mp-chip wzieta">' + exIco(ex.icon) + '<span>' + esc(ex.name) + '</span>' +
+            '<b onclick="event.stopPropagation();cofnijDorzucenie(\'' + ex.id + '\')">\u2715</b></div>';
         }).join('') + '</div>'
-      : '<div class="mp-opis" style="margin-top:8px;color:var(--accent5)">Pusto. Wybierz \u0107wiczenia z biblioteki \u2014 nogi i brzuch ju\u017C tam s\u0105.</div>') +
+      : '') +
     '<div class="mp-akcje">' +
       '<button class="mp-btn pelny" onclick="openMpLib()">\u2295 Z biblioteki</button>' +
-      '<button class="mp-btn" onclick="openMpWlasne()">\u2295 W\u0142asne</button>' +
+      '<button class="mp-btn" onclick="openMpWlasne()">\u2295 Nowe \u0107wiczenie</button>' +
     '</div></div></div>';
 }
 
@@ -3679,9 +3768,7 @@ function getExercises(planId) {
   const deleted = new Set(S.deletedBuiltins || []);
   const builtin = ((S.builtinExercises||{})[planId]||[]).filter(e => !deleted.has(planId+'::'+e.id));
   const custom = (S.customExercises||[]).filter(e=>e.planId===planId);
-  const goscie = dorzuconeDzis(planId)
-    .map(function (id) { return miedzyplanowe().find(function (e) { return e.id === id; }); })
-    .filter(Boolean);
+  const goscie = dorzuconeDzis(planId).map(znajdzCwiczenieGlob).filter(Boolean);
   const all = [];
   const widziane = {};
   [].concat(builtin, custom, goscie).forEach(function (e) {
@@ -3877,17 +3964,51 @@ function przypomnijOZaleglych() {
   }, 1600);
 }
 
+// Plan schowany, nie skasowany. Historia treningow jest po `type: planId`,
+// wiec usuniecie planu z listy wywrocilby statystyki i wykresy wstecz —
+// a uzytkownik chce tylko, zeby MOB nie zabieral miejsca na ekranie wyboru.
+function planUkryty(id) { return (S.hiddenPlans || []).indexOf(id) >= 0; }
+
+function openPlanyWidocznosc() { renderPlanyWidocznosc(); openModal('plany-widok-modal'); }
+
+function renderPlanyWidocznosc() {
+  const el = document.getElementById('plany-widok-lista'); if (!el) return;
+  el.innerHTML = (S.workoutPlans || []).map(function (p) {
+    const widoczny = !planUkryty(p.id);
+    return '<div class="lib-row' + (widoczny ? ' on' : '') + '" onclick="przelaczWidocznoscPlanu(\'' + p.id + '\')">' +
+      '<div class="lib-znacz">' + (widoczny ? '\u2713' : '') + '</div>' +
+      '<span class="lib-ico" style="color:' + (p.color || 'var(--accent)') + '">' + exIco(p.icon || '\uD83C\uDFCB') + '</span>' +
+      '<div class="lib-nazwa">' + esc(p.name) +
+        '<span class="lib-partia">' + (widoczny ? 'na ekranie wyboru' : 'schowany') + '</span></div>' +
+    '</div>';
+  }).join('');
+}
+
+function przelaczWidocznoscPlanu(id) {
+  if (!S.hiddenPlans) S.hiddenPlans = [];
+  const i = S.hiddenPlans.indexOf(id);
+  if (i >= 0) S.hiddenPlans.splice(i, 1);
+  else {
+    // Ostatni widoczny plan nie moze zniknac — zostalby pusty ekran bez
+    // zadnego sposobu, zeby cokolwiek z powrotem wlaczyc.
+    const widoczne = (S.workoutPlans || []).filter(function (p) { return !planUkryty(p.id); });
+    if (widoczne.length <= 1) { showToast('Jeden plan musi zosta\u0107 widoczny.'); return; }
+    S.hiddenPlans.push(id);
+  }
+  save(); renderPlanyWidocznosc(); renderPlanPicker();
+}
+
 function renderPlanPicker() {
   const el = document.getElementById('plan-grid'); if (!el) return;
   const zal = document.getElementById('zalegle-wrap');
   if (zal) zal.innerHTML = bannerZaleglych(null);
-  el.innerHTML = (S.workoutPlans || []).map(function(p) {
+  el.innerHTML = (S.workoutPlans || []).filter(function (p) { return !planUkryty(p.id); }).map(function(p) {
     const n = planExerciseCount(p.id);
     const last = planLastDone(p.id);
     const active = S.session && S.session.plan === p.id;
     const doneToday = (S.workouts || []).some(w => w.day === new Date().toDateString() && w.type === p.id);
     return '<button class="plan-card' + (active ? ' active' : '') + '" onclick="openPlan(\'' + p.id + '\')">' +
-      '<span class="plan-card-ico" style="color:' + (p.color || 'var(--accent)') + '">' + (p.icon || '🏋') + '</span>' +
+      '<span class="plan-card-ico" style="color:' + (p.color || 'var(--accent)') + '">' + exIco(p.icon || '🏋') + '</span>' +
       '<span class="plan-card-name">' + esc(p.name) + '</span>' +
       '<span class="plan-card-meta">' + (p.id === 'cardio' ? 'sesja' : plExercises(n)) + '</span>' +
       (active ? '<span class="plan-card-badge live">w trakcie</span>'
@@ -3937,7 +4058,7 @@ function renderPlanHead() {
   const p = (S.workoutPlans || []).find(x => x.id === S.currentPlan);
   const ico = document.getElementById('plan-head-icon');
   const nm = document.getElementById('plan-head-name');
-  if (ico) { ico.textContent = p ? (p.icon || '🏋') : ''; ico.style.color = p ? (p.color || 'var(--accent)') : ''; }
+  if (ico) { ico.innerHTML = p ? exIco(p.icon || '🏋') : ''; ico.style.color = p ? (p.color || 'var(--accent)') : ''; }
   if (nm) nm.textContent = p ? p.name : '';
   const del = document.getElementById('del-plan-btn');
   if (del) del.style.display = (p && !p.builtin) ? 'inline-block' : 'none';
@@ -4331,6 +4452,7 @@ function renderExercises() {
   }
 
   const exercises=getExercises(S.currentPlan);
+  const _goscieDzis = new Set(dorzuconeDzis(S.currentPlan));
   const lastMap = buildLastSetsMap();
   if (!S.currentSets[S.currentPlan]) S.currentSets[S.currentPlan]={};
   exercises.forEach(ex=>{
@@ -4366,13 +4488,19 @@ function renderExercises() {
   const _zal = bannerZaleglych(S.currentPlan);
   container.innerHTML = _zal + exercises.map(ex=>{
     const sets=S.currentSets[S.currentPlan][ex.id]||[];
-    const allDone=sets.length&&sets.every(s=>s.done);
+    // Karta jest "zrobiona" takze wtedy, gdy reszta serii zostala swiadomie
+    // pominieta — ale pusta lista pominiec nia nie jest, stad warunek na `done`.
+    const allDone=sets.length&&sets.every(s=>s.done||s.skip)&&sets.some(s=>s.done);
+    const maPominiete=sets.some(s=>s.skip);
     const custom=ex.custom;
-    const gosc = ex.planId === PLAN_MP;
+    // Gosciem jest cwiczenie dorzucone NA DZIS, nieposiadane przez ten plan.
+    // Dawne `ex.planId === PLAN_MP` przestalo wystarczac, bo dorzucic mozna
+    // teraz dowolne cwiczenie z biblioteki, nie tylko miedzyplanowe.
+    const gosc = _goscieDzis.has(ex.id);
     return `<div class="ex-card${gosc?' mp':''}" id="exc-${ex.id}" data-exid="${ex.id}">
       <div class="ex-head" onclick="toggleEx('${ex.id}')">
         <div style="flex:1;min-width:0">
-          <div class="ex-name" style="${allDone?'color:var(--accent)':''}">${allDone?'✓ ':''}${exIco(ex.icon)} ${esc(ex.name)}${gosc?'<span class="mp-znak">międzyplanowe</span>':''}</div>
+          <div class="ex-name" style="${allDone?'color:var(--accent)':''}">${allDone?'✓ ':''}${exIco(ex.icon)} ${esc(ex.name)}${gosc?'<span class="mp-znak">na dziś</span>':''}</div>
           ${(function(){ const kiedy=odKiedyTekst(ostatnioRobione(ex.id));
             return '<div class="ex-sub">' + (kiedy?'<span>ostatnio <b>'+kiedy+'</b></span><span class="sep">·</span>':'<span>jeszcze nie robione</span><span class="sep">·</span>')
               + '<span>przerwa <b>'+fmtPrzerwa(restForExercise(ex.id))+'</b></span></div>'; })()}
@@ -4392,7 +4520,7 @@ function renderExercises() {
         <table class="sets-tbl">
           <thead><tr><th>#</th><th>${exMode(ex)==='time'?'Czas':'Powt.'}</th><th>Kg</th><th>✓</th></tr></thead>
           <tbody>
-            ${sets.map((s,i)=>`<tr>
+            ${sets.map((s,i)=>`<tr class="${s.skip?'pominieta':''}">
               <td><button class="set-type ${s.type||'work'}" onclick="cycleSetType('${ex.id}',${i})" title="Typ serii">${setTypeLabel(s.type,i)}</button></td>
               <td>${exMode(ex)==='time'
                 ? `<div class="step-wrap"><button class="step" onclick="stepSet('${ex.id}',${i},'secs',-5)">−</button><span class="set-secs ${setTimerBiegnie(ex.id,i)?'run':''}" id="secs-${ex.id}-${i}">${setTimerBiegnie(ex.id,i)?setTimerLeft():setSecs(s)}</span><button class="step" onclick="stepSet('${ex.id}',${i},'secs',5)">+</button><button class="set-go ${setTimerBiegnie(ex.id,i)?'run':''}" onclick="startSetTimer('${ex.id}',${i})">${setTimerBiegnie(ex.id,i)?'■':'▶'}</button></div>`
@@ -4405,8 +4533,10 @@ function renderExercises() {
           </tbody>
         </table>
         <button class="add-set-btn" onclick="addSet('${ex.id}')">+ seria</button>
-        ${(sets.some(s=>s.done) && sets.some(s=>!s.done))
-          ? `<button class="zam-btn" onclick="event.stopPropagation();zamknijCwiczenie('${ex.id}')">✓ ZAKOŃCZ ĆWICZENIE</button>` : ''}
+        ${(sets.some(s=>s.done) && sets.some(s=>!s.done&&!s.skip))
+          ? `<button class="zam-btn" onclick="event.stopPropagation();zamknijCwiczenie('${ex.id}')">✓ ZAKOŃCZ ĆWICZENIE</button>`
+          : maPominiete
+          ? `<button class="zam-btn cofnij" onclick="event.stopPropagation();odblokujCwiczenie('${ex.id}')">↩ PRZYWRÓĆ POMINIĘTE</button>` : ''}
         <button class="ex-hist-btn" onclick="event.stopPropagation();openExHistory('${ex.id}')">📈 HISTORIA TEGO ĆWICZENIA</button>
       </div>
     </div>`;
@@ -4717,6 +4847,9 @@ function toggleSet(event,exId,idx) {
   event.stopPropagation();
   if (!S.currentSets[S.currentPlan]?.[exId]) return;
   const s=S.currentSets[S.currentPlan][exId][idx];
+  // Tapniecie w szara serie znaczy "jednak ja zrobilem": flaga pominiecia
+  // znika, inaczej seria zostalaby odhaczona i dalej wyszarzona.
+  delete s.skip;
   s.done=!s.done;
   if (s.done) {
     s.ts = Date.now();                 // zeby bylo wiadomo, z ktorego dnia jest seria
@@ -4998,7 +5131,7 @@ function deleteCurrentPlan() {
 function opcjePlanow(wybrany) {
   return '<option value="' + PLAN_MP + '"' + (wybrany === PLAN_MP ? ' selected' : '') + '>' +
          '\u2605 Mi\u0119dzyplanowe \u2014 pod ka\u017Cdym planem</option>' +
-         S.workoutPlans.filter(function (p) { return p.id !== 'cardio'; }).map(function (p) {
+         S.workoutPlans.filter(function (p) { return p.id !== 'cardio' && !planUkryty(p.id); }).map(function (p) {
            return '<option value="' + p.id + '"' + (p.id === wybrany ? ' selected' : '') + '>' + esc(p.name) + '</option>';
          }).join('');
 }
@@ -5090,6 +5223,16 @@ function saveExercise() {
     podmienWKolejnosci(ex.planId, null, ex.id);
   }
   if (document.getElementById('ex-src-id')) document.getElementById('ex-src-id').value = '';
+  // Swiezo utworzone miedzyplanowe trafia od razu do dzisiejszego treningu.
+  // Inaczej przycisk "Nowe cwiczenie" w bloku "Dorzuc na dzis" nic widocznego
+  // nie robil: cwiczenie powstawalo, ale nigdzie sie nie pokazywalo.
+  if (!editId && ex.planId === PLAN_MP) {
+    const d = new Date().toDateString(), p = S.currentPlan;
+    if (!S.dorzucone) S.dorzucone = {};
+    if (!S.dorzucone[d]) S.dorzucone[d] = {};
+    if (!S.dorzucone[d][p]) S.dorzucone[d][p] = [];
+    if (S.dorzucone[d][p].indexOf(ex.id) < 0) S.dorzucone[d][p].push(ex.id);
+  }
   save(); renderWorkout(); closeModal('exercise-modal'); showToast('Ćwiczenie zapisane!');
 }
 
@@ -7770,7 +7913,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-28 20:43';
+const APP_BUILD = '2026-12-30 14:02';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
