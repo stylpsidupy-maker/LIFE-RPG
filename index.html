@@ -333,6 +333,11 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 .zak-pusto{font-size:13.5px;color:var(--muted);padding:12px 2px;line-height:1.55}
 /* ===================== PRZYCISKI ===================== */
 .btn{display:block;width:100%;padding:14px 16px;background:var(--accent);border:none;border-radius:var(--r-sm);color:#fff;font-family:'Inter','Noto Emoji',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;letter-spacing:.2px;transition:transform .12s,filter .18s;margin-top:12px;box-shadow:0 6px 18px rgba(46,107,255,.3),var(--glow)}
+/* Poswiata "ZAKONCZ TRENING" o polowe slabsza niz u zwyklego .btn.
+   Obie niebieskie warstwy (cien i halo) sa polowione na KRYCIU, a nie na
+   promieniu — przycisk ma zostac dokladnie tego samego rozmiaru i w tym
+   samym miejscu, zmienia sie tylko sila blasku. */
+.btn.zakoncz{box-shadow:0 6px 18px rgba(46,107,255,.15),0 0 18px rgba(46,107,255,.25)}
 .btn:active{transform:scale(.978);filter:brightness(1.08)}
 .btn.b2{background:var(--accent2-soft);color:var(--accent2);box-shadow:var(--glow-cy);border:none}
 .btn.b3{background:var(--accent3-soft);color:var(--accent3);box-shadow:var(--glow-mg);border:none}
@@ -4529,7 +4534,7 @@ function renderFinishButton() {
       return;
     }
   }
-  wrap.innerHTML = `<button class="btn" onclick="finishWorkout()">✓ ZAKOŃCZ TRENING</button>${przerwij}${infoStr}`;
+  wrap.innerHTML = `<button class="btn zakoncz" onclick="finishWorkout()">✓ ZAKOŃCZ TRENING</button>${przerwij}${infoStr}`;
 }
 
 // renderPlanTabs usuniete — pasek zakladek zastapiony ekranem wyboru planu.
@@ -8257,7 +8262,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-30 21:07';
+const APP_BUILD = '2026-12-30 21:10';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
