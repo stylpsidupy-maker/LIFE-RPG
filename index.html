@@ -4682,27 +4682,25 @@ function renderExercises() {
     return;
   }
 
-  // Cwiczenie robione TERAZ: ma odhaczona co najmniej jedna serie, nie jest
-  // jeszcze zamkniete, i to w nim padla OSTATNIA odhaczona seria. Liczone z
-  // `s.ts`, ktory i tak zapisujemy przy kazdym odhaczeniu — dzieki temu nie
-  // ma tu zadnego nowego stanu do utrzymania ani migracji, a wskazanie
+  // Podswietlone jest cwiczenie, w ktorym PADLA OSTATNIA ODHACZONA SERIA —
+  // nic wiecej. Liczone z `s.ts`, ktory i tak zapisujemy przy kazdym
+  // odhaczeniu, wiec nie ma tu zadnego nowego stanu ani migracji, a wskazanie
   // przezywa przeladowanie strony.
-  // Warunek "ostatnia seria", a nie samo "zaczete": po skakaniu miedzy
-  // dwoma cwiczeniami swiecilyby oba naraz i podswietlenie przestaloby
-  // cokolwiek wskazywac.
-  // Gate na sesji jest potrzebny, bo `currentSets` zyje do konca dnia:
-  // bez niego niedokonczone cwiczenie swiecilo by jeszcze dlugo po
-  // zakonczeniu treningu.
+  // Pierwsza wersja wykluczala dodatkowo cwiczenia juz zamkniete i to bylo
+  // zle: seria, ktora domykala cwiczenie, odbierala mu podswietlenie i to
+  // skakalo WSTECZ na cos napoczetego wczesniej, czyli wskazywalo miejsce,
+  // w ktorym sie juz nie jest. Zamkniete cwiczenie swieci dalej, dopoki nie
+  // odhaczysz serii gdzie indziej.
+  // Gate na sesji jest potrzebny, bo `currentSets` zyje do konca dnia: bez
+  // niego ostatnie cwiczenie swiecilo by jeszcze dlugo po zakonczeniu treningu.
   const _aktywneCw = (function () {
     if (!(S.session && S.session.plan === S.currentPlan)) return null;
     let id = null, naj = -1;
     exercises.forEach(function (ex) {
       const st = (S.currentSets[S.currentPlan] || {})[ex.id] || [];
-      const zrobione = st.filter(function (s) { return s.done; });
-      if (!zrobione.length) return;
-      if (st.every(function (s) { return s.done || s.skip; })) return;
-      const t = zrobione.reduce(function (m, s) { return Math.max(m, s.ts || 0); }, 0);
-      if (t > naj) { naj = t; id = ex.id; }
+      st.forEach(function (s) {
+        if (s.done && (s.ts || 0) > naj) { naj = s.ts || 0; id = ex.id; }
+      });
     });
     return id;
   })();
@@ -8137,7 +8135,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-30 15:30';
+const APP_BUILD = '2026-12-30 15:33';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
