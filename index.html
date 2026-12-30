@@ -357,7 +357,14 @@ box-shadow:inset 0 0 0 1px rgba(11,14,26,.8),0 6px 20px rgba(0,0,0,.45)}
 .prev-row td{padding:0 3px 6px!important;border:none!important}
 .prev-hint{font-size:12px;color:var(--muted);opacity:.75}
 .add-set-btn{width:100%;padding:9px;margin-top:2px;border-radius:var(--r-sm);border:var(--px) dashed var(--hair);background:none;color:var(--accent2);font-family:'Inter','Noto Emoji',sans-serif;font-size:14.4px;font-weight:600;cursor:pointer}
-.rest-bar{position:fixed;left:10px;right:10px;bottom:calc(var(--navh) + 10px + env(safe-area-inset-bottom));z-index:98;display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:rgba(13,17,32,.96);backdrop-filter:blur(14px);border:var(--px) solid rgba(46,107,255,.4);box-shadow:0 10px 30px rgba(0,0,0,.5),var(--glow)}
+/* Pasek przerwy wisi POD NAGLOWKIEM, nie nad nawigacja. Na dole ladowal
+   dokladnie na przyciskach serii i na "ZAKONCZ CWICZENIE" — a to sa te
+   przyciski, ktore sie klika wlasnie w trakcie przerwy.
+   `--hdrh` to zmierzona wysokosc naglowka (patrz odswiezWysokoscNaglowka).
+   Wartosc awaryjna 96px dziala, zanim padnie pierwszy pomiar; naglowek
+   ma rozna wysokosc zaleznie od wciecia na notch, wiec liczba wpisana na
+   sztywno zostawialaby szpare albo wchodzila na pasek roku. */
+.rest-bar{position:fixed;left:10px;right:10px;top:calc(var(--hdrh, 96px) + 8px);z-index:98;display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:rgba(13,17,32,.96);backdrop-filter:blur(14px);border:var(--px) solid rgba(46,107,255,.4);box-shadow:0 10px 30px rgba(0,0,0,.5),var(--glow)}
 .rest-bar.on{display:flex}
 .rest-bar-left{flex:1;min-width:0}
 .rest-bar-lbl{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
@@ -3736,6 +3743,19 @@ function odblokujCwiczenie(exId) {
 // Zar wlacza sie na KAZDYM ekranie, dopoki sesja trwa — dolny panel jest
 // wszedzie ten sam, wiec po wyjsciu z zakladki treningu dalej widac, ze
 // trening jest w toku.
+// Wysokosc naglowka do CSS. Naglowek jest `sticky` na gorze, wiec jego
+// dolna krawedz w ukladzie okna jest stala — i to wlasnie od niej zaczyna
+// sie pasek przerwy. Bierzemy `bottom` prostokata, a nie `offsetHeight`,
+// bo to zalatwia przy okazji wciecie `env(safe-area-inset-top)`.
+function odswiezWysokoscNaglowka() {
+  const h = document.getElementById('header');
+  if (!h) return;
+  const d = h.getBoundingClientRect().bottom;
+  if (d > 0) document.documentElement.style.setProperty('--hdrh', Math.round(d) + 'px');
+}
+window.addEventListener('resize', odswiezWysokoscNaglowka);
+window.addEventListener('orientationchange', function () { setTimeout(odswiezWysokoscNaglowka, 120); });
+
 function odswiezZar() {
   const el = document.getElementById('nav');
   if (!el) return;
@@ -4733,6 +4753,7 @@ function startRest(seconds) {
   S.restTimer = { endsAt: restEndsAt, plan: S.currentPlan };
   save();
   trzymajDzwiek(true);
+  odswiezWysokoscNaglowka();
   const bar = document.getElementById('rest-bar');
   if (bar) { bar.classList.add('on'); bar.classList.remove('done'); bar.classList.remove('warn'); }
   if (restIv) clearInterval(restIv);
@@ -4749,6 +4770,7 @@ function restoreRest() {
   if (Date.now() - t.endsAt > 6 * 3600 * 1000) { S.restTimer = null; save(); return; }
   restEndsAt = t.endsAt;
   restOstrzezone = restZagrane = (Date.now() >= t.endsAt);
+  odswiezWysokoscNaglowka();
   const bar = document.getElementById('rest-bar');
   if (bar) { bar.classList.add('on'); bar.classList.remove('warn'); }
   if (restIv) clearInterval(restIv);
@@ -8059,7 +8081,7 @@ function daysSinceExport() {
 let _backupMsg = '';
 
 // Podstawiane przy publikacji — patrz publikuj.js.
-const APP_BUILD = '2026-12-30 15:07';
+const APP_BUILD = '2026-12-30 15:10';
 
 // Czy w tle czeka nowsza wersja? Service worker jest siec-najpierw, wiec
 // zwykle wystarczy ponowne otwarcie; ten przycisk jest dla sytuacji, gdy
@@ -8244,6 +8266,7 @@ function init(){
   closeStaleSession();
   // Zar po przeladowaniu: save() moze dzis juz nie przyjsc, a sesja
   // przezywa restart apki — bez tego wracasz do treningu bez luny.
+  odswiezWysokoscNaglowka();
   odswiezZar();
   restoreFocusTimer();
   restoreSetTimer();
